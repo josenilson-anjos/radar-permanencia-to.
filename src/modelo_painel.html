@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar da Permanência – Tocantins</title>
+<style>
+:root{--azul:#1351B4;--azul-esc:#071D41;--verde:#168821;--verm:#E52207;
+--fundo:#F8F8F8;--sup:#fff;--txt:#1B1B1B;--txt2:#555;--linha:#DCDCDC;--grade:#EDEDED;--ref:#8A8A8A;--norte:#E07B00;--norte-cl:#F5C48A;--cinza:#C9CED6;
+--c0:#B8C2CC;--c1:#F2B134;--c2:#E8743B;--c3:#C0392B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--txt);font:14px/1.5 "Segoe UI",system-ui,Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:0 20px 40px}
+header{padding:24px 0 14px;border-bottom:4px solid var(--azul)}
+header h1{margin:0;font-size:28px;color:var(--azul-esc)}
+header p{margin:4px 0 0;color:var(--txt2)}
+header .autor{font-size:13px;font-weight:600;color:var(--azul)}
+.topo{position:sticky;top:0;z-index:5;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.abas{display:flex;flex-wrap:wrap;gap:2px;padding-top:8px}
+.abas button{font:inherit;font-size:13px;border:0;border-bottom:3px solid transparent;background:none;color:var(--txt2);padding:6px 12px;cursor:pointer}
+.abas button.on{color:var(--azul-esc);border-bottom-color:var(--azul);font-weight:600}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;padding:8px 0 10px}
+.filtros label{font-size:12px;color:var(--txt2);display:flex;flex-direction:column;gap:2px}
+.filtros label.off{display:none}
+select{font:inherit;padding:5px 8px;border:1px solid var(--linha);border-radius:4px;background:var(--sup);min-width:150px}
+h2{font-size:19px;color:var(--azul-esc);margin:24px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--azul)}
+.ftit{font-size:13px;font-weight:600;margin:16px 0 6px}.ftit b{color:var(--azul)}
+.fonte{font-size:11px;color:var(--txt2);margin:4px 0 0}
+.destaque{background:#EAF1FB;border-left:4px solid var(--azul);padding:8px 12px;margin:10px 0;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.kpi{background:var(--sup);border:1px solid var(--linha);border-radius:4px;padding:12px}
+.kpi small{display:block;font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:.04em}
+.kpi strong{display:block;font-size:26px;color:var(--azul)}
+.kpi span{font-size:12px;color:var(--txt2)}
+.bom{color:var(--verde)!important}.ruim{color:var(--verm)!important}
+.painel{background:var(--sup);border:1px solid var(--linha);border-radius:4px;padding:10px}
+.botoes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.botoes button{font:inherit;font-size:12px;border:1px solid var(--azul);background:var(--sup);color:var(--azul);border-radius:999px;padding:3px 12px;cursor:pointer}
+.botoes button.on{background:var(--azul);color:#fff}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--txt2);margin:4px 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+svg{display:block;width:100%;height:auto}
+svg text{font-size:11px;fill:var(--txt2)}
+svg text.to{fill:var(--azul);font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.tw{overflow:auto;max-height:520px;background:var(--sup);border:1px solid var(--linha);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{position:sticky;top:0;background:var(--azul-esc);color:#fff;font-weight:600;padding:5px 8px;text-align:right;white-space:nowrap}
+td{padding:4px 8px;border-bottom:1px solid var(--linha);text-align:right}
+th.l,td.l{text-align:left}
+.cl{display:inline-block;padding:0 8px;border-radius:999px;font-size:11px;color:#fff}
+.btn{font:inherit;font-size:13px;background:var(--azul);color:#fff;border:0;border-radius:4px;padding:6px 14px;cursor:pointer}
+.nota{font-size:13px;color:var(--txt2)}
+#tip{position:fixed;display:none;pointer-events:none;background:var(--azul-esc);color:#fff;font-size:12px;padding:5px 8px;border-radius:4px;z-index:10;max-width:320px}
+footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-size:12px;color:var(--txt2)}
+@media print{.topo{position:static}.abas,.botoes,.btn,#tip{display:none}.aba[hidden]{display:block!important}.aba{break-before:page}.tw{max-height:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Radar da Permanência – Tocantins</h1>
+  <p>Alerta de abandono escolar · Taxas de Rendimento e Taxa de Não Resposta (INEP/Censo Escolar) · <span id="gerado"></span></p>
+  <p class="autor">Josenilson dos Anjos · Estudante de Ciência de Dados</p>
+</header>
+
+<div class="topo">
+  <nav class="abas" role="tablist">
+    <button data-aba="a-to" class="on">Tocantins</button>
+    <button data-aba="a-reg">Regiões</button>
+    <button data-aba="a-uf">Estados</button>
+    <button data-aba="a-mun">Municípios</button>
+    <button data-aba="a-esc">Escolas</button>
+    <button data-aba="a-lista">Lista prioritária</button>
+    <button data-aba="a-tnr">Qualidade do dado</button>
+    <button data-aba="a-met">Metodologia</button>
+  </nav>
+  <div class="filtros">
+    <label>Ano<select id="f-ano"></select></label>
+    <label>Etapa<select id="f-etapa"></select></label>
+    <label class="so-to">Município<select id="f-mun"></select></label>
+    <label class="so-to">Rede<select id="f-rede"></select></label>
+  </div>
+</div>
+
+<!-- TOCANTINS -->
+<section class="aba" id="a-to">
+  <h2>Panorama do Tocantins</h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="fonte" id="kpi-nota"></p>
+  <p class="ftit"><b>Gráfico 1</b> – Tocantins, Região Norte e Brasil – 2021 a 2025</p>
+  <div class="botoes" data-grupo="g1" data-n="4"></div>
+  <div class="leg"><span><i style="background:var(--azul)"></i>Tocantins</span><span><i style="background:var(--norte)"></i>Região Norte</span><span><i style="background:var(--ref)"></i>Brasil</span><span><i style="background:#EDEDED"></i>Pandemia (2021–2022)</span></div>
+  <div class="painel" id="g1"></div>
+  <p class="fonte">Fonte: INEP/Censo Escolar, Taxas de Rendimento e Taxa de Não Resposta 2021–2025.</p>
+</section>
+
+<!-- REGIÕES -->
+<section class="aba" id="a-reg" hidden>
+  <h2>Desempenho por região</h2>
+  <div class="destaque" id="reg-resumo"></div>
+  <div class="botoes" data-grupo="gr" data-n="4"></div>
+  <div class="g2">
+    <div><p class="ftit"><b>Gráfico 2</b> – Regiões, Brasil e Tocantins – <span class="t-sel"></span></p><div class="painel" id="g-reg"></div></div>
+    <div><p class="ftit"><b>Gráfico 3</b> – Evolução das regiões – 2021 a 2025</p><div class="painel" id="g-reg-ev"></div><div class="leg" id="leg-reg"></div></div>
+  </div>
+  <p class="fonte">Fonte: INEP/Censo Escolar. Taxas das regiões e do Brasil publicadas pelo INEP (todas as redes).</p>
+</section>
+
+<!-- ESTADOS -->
+<section class="aba" id="a-uf" hidden>
+  <h2>Desempenho por estado</h2>
+  <div class="kpis" id="kpis-uf"></div>
+  <div class="botoes" data-grupo="gu" data-n="4"></div>
+  <p class="ftit"><b>Gráfico 4</b> – Ranking das 27 unidades da Federação – <span class="t-sel"></span></p>
+  <div class="leg"><span><i style="background:var(--azul)"></i>Tocantins</span><span><i style="background:var(--norte-cl)"></i>Demais estados da Região Norte</span><span><i style="background:var(--cinza)"></i>Outros estados</span><span><i style="background:var(--ref);height:2px;vertical-align:3px"></i>Brasil</span></div>
+  <div class="painel" id="g-uf"></div>
+  <div class="g2">
+    <div><p class="ftit"><b>Gráfico 5</b> – Posição do Tocantins entre as 27 UFs – 2021 a 2025</p><div class="painel" id="g-pos"></div></div>
+    <div><p class="ftit"><b>Gráfico 6</b> – Estados da Região Norte – 2021 a 2025</p><div class="painel" id="g-norte"></div><div class="leg" id="leg-norte"></div></div>
+  </div>
+  <p class="fonte">1º lugar = melhor situação: menor abandono, menor reprovação, maior aprovação e menor TNR. Fonte: INEP/Censo Escolar.</p>
+</section>
+
+<!-- MUNICÍPIOS -->
+<section class="aba" id="a-mun" hidden>
+  <h2>Municípios do Tocantins</h2>
+  <p class="ftit"><b>Gráfico 7</b> – 15 municípios com a situação mais desfavorável – <span class="t-sel2"></span></p>
+  <div class="botoes" data-grupo="g2" data-n="3"></div>
+  <div class="painel" id="g2"></div>
+  <p class="fonte">Fonte: INEP/Censo Escolar, Taxas de Rendimento por município (todas as redes).</p>
+</section>
+
+<!-- ESCOLAS -->
+<section class="aba" id="a-esc" hidden>
+  <h2>Escolas do Tocantins</h2>
+  <div class="g2">
+    <div><p class="ftit"><b>Gráfico 8</b> – Escolas por classe de risco</p><div class="painel" id="g3"></div></div>
+    <div><p class="ftit"><b>Gráfico 9</b> – Abandono × reprovação por escola</p><div class="painel" id="g4"></div></div>
+  </div>
+  <div class="leg" id="leg-classes"></div>
+  <p class="fonte">Cada ponto é uma escola. Em escolas pequenas, um aluno pode valer 10 p.p. ou mais.</p>
+</section>
+
+<!-- LISTA -->
+<section class="aba" id="a-lista" hidden>
+  <h2>Lista prioritária</h2>
+  <p class="nota" id="lista-resumo"></p>
+  <div class="tw"><table><thead><tr><th class="l">Classe</th><th class="l">Escola (código INEP)</th><th class="l">Município</th><th class="l">Rede</th><th>Aprov. %</th><th>Reprov. %</th><th>Aband. %</th><th>TNR %</th><th>Risco</th></tr></thead><tbody id="lista"></tbody></table></div>
+  <p><button class="btn" id="baixar">Baixar lista (CSV)</button></p>
+</section>
+
+<!-- TNR -->
+<section class="aba" id="a-tnr" hidden>
+  <h2>Qualidade do dado</h2>
+  <div class="kpis" id="kpis-tnr"></div>
+  <p class="ftit"><b>Gráfico 10</b> – Escolas com maior Taxa de Não Resposta – conferir na 2ª etapa do Censo</p>
+  <div class="painel" id="g5"></div>
+  <p class="fonte">TNR = matrículas sem informação de rendimento. Quanto maior, menos a taxa reflete a realidade.</p>
+</section>
+
+<!-- METODOLOGIA -->
+<section class="aba" id="a-met" hidden>
+  <h2>Nota metodológica</h2>
+  <p class="nota"><b>Índice de Risco</b> = 0,5 × abandono + 0,3 × reprovação (taxas do INEP). <b>Classes:</b> Baixo (0), Moderado (até 1,5), Alto (1,5 a 3) e Crítico (acima de 3; ex.: abandono de 6% ou reprovação de 10%). A <b>TNR</b> não entra no índice: indica atenção a partir de 5% e dado pouco confiável a partir de 10%.</p>
+  <p class="nota">Taxas de Brasil, regiões, estados e municípios são as publicadas pelo INEP (todas as redes e localizações). No ranking dos estados, 1º lugar é a melhor situação; empates recebem a mesma posição. 2021 e 2022 foram anos de pandemia; para tendência, prefira 2023 em diante. Somente dados públicos e agregados; nenhum dado nominal de aluno.</p>
+</section>
+
+<footer>Radar da Permanência · Josenilson dos Anjos, estudante de Ciência de Dados · Fonte: INEP/Censo Escolar (dados públicos)</footer>
+</main>
+<div id="tip"></div>
+
+<script>
+const D = /*__DADOS__*/null;
+// [chave, nome, coluna em referencia/taxas, maior é melhor?]
+const IND = [['abandono', 'Abandono', 5, false], ['reprovacao', 'Reprovação', 4, false], ['aprovacao', 'Aprovação', 3, true], ['tnr', 'Taxa de Não Resposta', 6, false]];
+const COR_CL = ['var(--c0)', 'var(--c1)', 'var(--c2)', 'var(--c3)'];
+const COR_REG = {Norte: 'var(--norte)', Nordeste: '#8E6CB8', Sudeste: '#2E9C8F', Sul: '#5B8BD9', 'Centro-Oeste': '#B5894B'};
+const TO = 'Tocantins';
+const f1 = (v) => v == null ? '–' : v.toFixed(1).replace('.', ',');
+const pct = (v) => v == null ? '–' : f1(v) + '%';
+const pp = (v) => v == null ? '' : (v > 0 ? '+' : v < 0 ? '−' : '') + f1(Math.abs(v)) + ' p.p.';
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const $ = (id) => document.getElementById(id);
+const S = {ano: D.anos[D.anos.length - 1], etapa: 2, mun: -1, rede: -1, g1: 0, gr: 0, gu: 0, g2: 0, aba: 'a-to'};
+const UFS = Object.values(D.regioes).flat();
+const REG_DA_UF = Object.fromEntries(Object.entries(D.regioes).flatMap(([r, us]) => us.map((u) => [u, r])));
+
+// ---------- abas e filtros ----------
+function abrir(id) {
+  S.aba = id;
+  document.querySelectorAll('.aba').forEach((s) => { s.hidden = s.id !== id; });
+  document.querySelectorAll('.abas button').forEach((b) => b.classList.toggle('on', b.dataset.aba === id));
+  const soTO = !['a-reg', 'a-uf'].includes(id);
+  document.querySelectorAll('.so-to').forEach((l) => l.classList.toggle('off', !soTO));
+  history.replaceState(null, '', '#' + id);
+}
+document.querySelectorAll('.abas button').forEach((b) => b.addEventListener('click', () => abrir(b.dataset.aba)));
+function opcoes(sel, itens, valor) { sel.innerHTML = itens.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join(''); sel.value = valor; }
+opcoes($('f-ano'), D.anos.map((a) => [a, a]), S.ano);
+opcoes($('f-etapa'), D.etapas.map((e, i) => [i, e]), S.etapa);
+opcoes($('f-mun'), [[-1, 'Todos']].concat(D.municipios_nomes.map((m, i) => [i, m])), -1);
+opcoes($('f-rede'), [[-1, 'Todas']].concat(D.redes.map((r, i) => [i, r])), -1);
+for (const k of ['ano', 'etapa', 'mun', 'rede']) $('f-' + k).addEventListener('change', (e) => { S[k] = +e.target.value; desenhar(); });
+document.querySelectorAll('.botoes').forEach((g) => {
+  g.innerHTML = IND.slice(0, +g.dataset.n).map(([, n], i) => `<button data-i="${i}" class="${i === 0 ? 'on' : ''}">${n}</button>`).join('');
+  g.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S[g.dataset.grupo] = +b.dataset.i;
+    g.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); desenhar(); });
+});
+$('gerado').textContent = 'atualizado em ' + D.gerado;
+$('leg-classes').innerHTML = D.classes.map((c, i) => `<span><i style="background:${COR_CL[i]}"></i>${c}</span>`).join('');
+
+// ---------- acesso aos dados ----------
+const refVal = (u, ano, col, et = S.etapa) => { const r = D.referencia.find((x) => x[0] === u && x[1] === ano && x[2] === et); return r ? r[col] : null; };
+const munVal = (m, ano, col) => { const r = D.municipios.find((x) => x[0] === m && x[1] === ano && x[2] === S.etapa); return r ? r[col] : null; };
+const nomeM = (c) => typeof c === 'number' ? D.municipios_nomes[c] : c;
+function escolasFiltradas(ano = S.ano) {
+  return D.taxas.filter((t) => t[1] === ano && t[2] === S.etapa).map((t) => ({t, e: D.escolas[t[0]]}))
+    .filter(({e}) => (S.mun < 0 || e[2] === S.mun) && (S.rede < 0 || e[3] === S.rede));
+}
+// posição do Tocantins entre as UFs (1 = melhor; empates dividem a posição)
+function posicao(ano, col, maiorMelhor) {
+  const vals = UFS.map((u) => refVal(u, ano, col)).filter((v) => v != null), v = refVal(TO, ano, col);
+  if (v == null) return null;
+  return 1 + vals.filter((x) => maiorMelhor ? x > v : x < v).length;
+}
+
+// ---------- gráficos SVG ----------
+function eixoPasso(max) { return [0.5, 1, 2, 5, 10, 20, 25].find((p) => max / p <= 5) || 50; }
+function linhas(el, series, anos, opt = {}) {
+  const W = opt.W || 1000, H = opt.H || 260, m = {l: 44, r: 80, t: 14, b: 26};
+  const vals = series.flatMap((s) => s.pts.map((p) => p[1])).filter((v) => v != null);
+  if (!vals.length) { el.innerHTML = '<p class="nota">Sem dados.</p>'; return; }
+  let lo = 0, hi, passo;
+  if (opt.inverter) { lo = 1; hi = opt.max; passo = hi > 10 ? 5 : 1; }
+  else if (opt.zoom) { const mn = Math.min(...vals), mxv = Math.max(...vals); passo = eixoPasso(Math.max(mxv - mn, 1));
+    lo = Math.floor(mn / passo) * passo; hi = Math.ceil(mxv / passo) * passo; if (hi === lo) hi = lo + passo; }
+  else { passo = eixoPasso(Math.max(...vals)); hi = Math.ceil(Math.max(...vals) / passo) * passo || passo; }
+  const x = (a) => m.l + (a - anos[0]) / (anos[anos.length - 1] - anos[0]) * (W - m.l - m.r);
+  const yb = (v) => (v - lo) / (hi - lo) * (H - m.t - m.b);
+  const y = (v) => opt.inverter ? m.t + yb(v) : H - m.b - yb(v);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  if (!opt.semPandemia) s += `<rect x="${x(2021)}" y="${m.t}" width="${x(2022) - x(2021)}" height="${H - m.t - m.b}" fill="#EDEDED"/>`;
+  const ticks = opt.inverter ? [1].concat(Array.from({length: Math.floor(hi / passo)}, (_, i) => (i + 1) * passo)).filter((v) => v <= hi) : [];
+  if (!opt.inverter) for (let v = lo; v <= hi + 1e-9; v += passo) ticks.push(v);
+  ticks.forEach((v) => { s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grade)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${opt.inverter ? v + 'º' : f1(v)}</text>`; });
+  anos.forEach((a) => { s += `<text x="${x(a)}" y="${H - 6}" text-anchor="middle">${a}</text>`; });
+  const fmt = opt.fmt || pct;
+  for (const se of [...series].sort((a, b) => (a.grossa ? 1 : 0) - (b.grossa ? 1 : 0))) {
+    const p = se.pts.filter((q) => q[1] != null);
+    s += `<polyline fill="none" stroke="${se.cor}" stroke-width="${se.grossa ? 3.5 : 1.8}" ${se.tracejada ? 'stroke-dasharray="6 4"' : ''} points="${p.map((q) => x(q[0]) + ',' + y(q[1])).join(' ')}"/>`;
+    p.forEach((q) => { s += `<circle cx="${x(q[0])}" cy="${y(q[1])}" r="${se.grossa ? 4.5 : 3}" fill="${se.cor}"/><circle cx="${x(q[0])}" cy="${y(q[1])}" r="11" fill="transparent" data-tip="${esc(se.nome)} · ${q[0]}: ${fmt(q[1])}"/>`; });
+    if (p.length && (se.grossa || opt.rotular)) { const u = p[p.length - 1];
+      s += `<text x="${x(u[0]) + 8}" y="${y(u[1]) + 4}" class="${se.grossa ? 'to' : ''}" style="fill:${se.cor}">${opt.rotular && !se.grossa ? esc(se.nome.slice(0, 10)) : fmt(u[1])}</text>`; }
+  }
+  el.innerHTML = s + '</svg>';
+}
+function barrasH(el, itens, opt = {}) {
+  if (!itens.length) { el.innerHTML = '<p class="nota">Sem dados para os filtros escolhidos.</p>'; return; }
+  const W = opt.W || 1000, ml = opt.ml || 300, lh = opt.lh || 24, fmt = opt.fmt || pct;
+  const H = itens.length * lh + 10, max = Math.max(...itens.map((i) => i.v), opt.ref || 0) || 1, sx = (v) => ml + v / max * (W - ml - 80);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  itens.forEach((it, k) => { const yy = k * lh + 5, w = sx(it.v) - ml, cls = it.destaque ? 'to' : '';
+    s += `<text x="${ml - 8}" y="${yy + lh / 2 + 4}" text-anchor="end" class="${cls}">${esc(it.n.length > 40 ? it.n.slice(0, 39) + '…' : it.n)}</text>`;
+    s += `<rect x="${ml}" y="${yy + 3}" width="${Math.max(w, 1)}" height="${lh - 8}" fill="${it.cor}" data-tip="${esc(it.tip || it.n + ': ' + fmt(it.v))}"/>`;
+    s += `<text x="${ml + w + 6}" y="${yy + lh / 2 + 4}" class="${cls}">${fmt(it.v)}</text>`; });
+  if (opt.ref != null) s += `<line x1="${sx(opt.ref)}" x2="${sx(opt.ref)}" y1="0" y2="${H}" stroke="var(--ref)" stroke-width="2" stroke-dasharray="5 3"/><text x="${sx(opt.ref) + 4}" y="${H - 4}" style="fill:var(--ref)">Brasil ${fmt(opt.ref)}</text>`;
+  el.innerHTML = s + '</svg>';
+}
+function dispersao(el, pts) {
+  const W = 500, H = 300, m = {l: 40, r: 12, t: 10, b: 34};
+  const mx = Math.max(10, ...pts.map((p) => p.x)), my = Math.max(10, ...pts.map((p) => p.y));
+  const x = (v) => m.l + v / mx * (W - m.l - m.r), y = (v) => H - m.b - v / my * (H - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for (let i = 0; i <= 4; i++) { const vx = mx * i / 4, vy = my * i / 4;
+    s += `<line x1="${x(vx)}" x2="${x(vx)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grade)"/><text x="${x(vx)}" y="${H - m.b + 14}" text-anchor="middle">${Math.round(vx)}</text>`;
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(vy)}" y2="${y(vy)}" stroke="var(--grade)"/><text x="${m.l - 5}" y="${y(vy) + 4}" text-anchor="end">${Math.round(vy)}</text>`; }
+  s += `<text x="${(W + m.l) / 2}" y="${H - 3}" text-anchor="middle">Reprovação (%)</text><text transform="translate(11 ${H / 2}) rotate(-90)" text-anchor="middle">Abandono (%)</text>`;
+  pts.sort((a, b) => a.c - b.c).forEach((p) => { s += `<circle cx="${x(p.x)}" cy="${y(p.y)}" r="${p.c >= 2 ? 4.5 : 3.5}" fill="${COR_CL[p.c]}" fill-opacity=".85" data-tip="${esc(p.tip)}"/>`; });
+  el.innerHTML = s + '</svg>';
+}
+
+// ---------- desenho ----------
+function desenhar() {
+  const etapa = D.etapas[S.etapa], ant = S.ano - 1;
+  document.querySelectorAll('.t-sel').forEach((e) => { e.textContent = `${IND[e.closest('section').id === 'a-reg' ? S.gr : S.gu][1]} · ${etapa} · ${S.ano}`; });
+  document.querySelectorAll('.t-sel2').forEach((e) => { e.textContent = `${IND[S.g2][1]} · ${etapa} · ${S.ano}`; });
+  const lista = escolasFiltradas(), nomeMun = S.mun >= 0 ? D.municipios_nomes[S.mun] : null;
+
+  // --- Tocantins ---
+  let k = '';
+  for (const [, nome, col, maior] of IND.slice(0, 3)) {
+    const v = nomeMun ? munVal(S.mun, S.ano, col) : refVal(TO, S.ano, col), va = nomeMun ? munVal(S.mun, ant, col) : refVal(TO, ant, col);
+    const comp = nomeMun ? refVal(TO, S.ano, col) : refVal('Brasil', S.ano, col), d = v != null && va != null ? Math.round((v - va) * 10) / 10 : null;
+    const cls = d == null || d === 0 ? '' : (maior ? d > 0 : d < 0) ? 'bom' : 'ruim';
+    k += `<div class="kpi"><small>${nome}</small><strong>${pct(v)}</strong><span class="${cls}">${d == null ? '' : pp(d) + ' vs ' + ant}</span><br><span>${nomeMun ? 'Tocantins' : 'Brasil'}: ${pct(comp)}</span></div>`;
+  }
+  k += `<div class="kpi"><small>Escolas Crítico ou Alto</small><strong>${lista.filter(({t}) => t[8] >= 2).length}</strong><span>de ${lista.length} escolas com dado</span></div>`;
+  $('kpis').innerHTML = k;
+  $('kpi-nota').textContent = `${nomeMun || 'Tocantins'} · ${etapa} · ${S.ano}. Taxas de município e estado: todas as redes (o filtro de rede vale para as escolas).`;
+  const col1 = IND[S.g1][2];
+  linhas($('g1'), [[TO, 'var(--azul)'], ['Norte', 'var(--norte)'], ['Brasil', 'var(--ref)']].map(([u, c]) => ({nome: u === 'Norte' ? 'Região Norte' : u, cor: c, grossa: u === TO,
+    pts: D.anos.map((a) => [a, refVal(u, a, col1)])})), D.anos, {zoom: IND[S.g1][3]});
+
+  // --- Regiões ---
+  const [, nR, cR, mR] = IND[S.gr];
+  const regs = Object.keys(D.regioes);
+  const itR = regs.concat(['Brasil', TO]).map((u) => ({n: u === 'Norte' ? 'Região Norte' : u, v: refVal(u, S.ano, cR), destaque: u === TO,
+    cor: u === TO ? 'var(--azul)' : u === 'Brasil' ? 'var(--ref)' : COR_REG[u]})).filter((i) => i.v != null)
+    .sort((a, b) => mR ? b.v - a.v : a.v - b.v);
+  barrasH($('g-reg'), itR, {W: 500, ml: 130, lh: 34});
+  linhas($('g-reg-ev'), regs.map((r) => ({nome: r, cor: COR_REG[r], pts: D.anos.map((a) => [a, refVal(r, a, cR)])}))
+    .concat([{nome: 'Brasil', cor: 'var(--ref)', tracejada: true, pts: D.anos.map((a) => [a, refVal('Brasil', a, cR)])},
+      {nome: TO, cor: 'var(--azul)', grossa: true, pts: D.anos.map((a) => [a, refVal(TO, a, cR)])}]), D.anos, {W: 500, H: 300, zoom: mR});
+  $('leg-reg').innerHTML = regs.map((r) => `<span><i style="background:${COR_REG[r]}"></i>${r}</span>`).join('') +
+    '<span><i style="background:var(--ref)"></i>Brasil</span><span><i style="background:var(--azul)"></i><b>Tocantins</b></span>';
+  const vTO = refVal(TO, S.ano, cR), vN = refVal('Norte', S.ano, cR), vB = refVal('Brasil', S.ano, cR);
+  const melhorQue = regs.filter((r) => { const v = refVal(r, S.ano, cR); return v != null && vTO != null && (mR ? vTO > v : vTO < v); });
+  $('reg-resumo').innerHTML = vTO == null ? 'Sem dados.' : `<b>${nR} – ${etapa}, ${S.ano}:</b> Tocantins <b>${pct(vTO)}</b>, Região Norte ${pct(vN)}, Brasil ${pct(vB)}. ` +
+    `O Tocantins está em situação melhor que ${melhorQue.length} das 5 regiões${melhorQue.length ? ' (' + melhorQue.join(', ') + ')' : ''}.`;
+
+  // --- Estados ---
+  $('kpis-uf').innerHTML = IND.map(([, n, c, m]) => { const p = posicao(S.ano, c, m), pa = posicao(ant, c, m);
+    const d = p != null && pa != null ? pa - p : null;
+    return `<div class="kpi"><small>${n}</small><strong>${p == null ? '–' : p + 'º'}<span style="font-size:14px"> de 27</span></strong>` +
+      `<span>Tocantins: ${pct(refVal(TO, S.ano, c))} · Brasil: ${pct(refVal('Brasil', S.ano, c))}</span><br>` +
+      `<span class="${d > 0 ? 'bom' : d < 0 ? 'ruim' : ''}">${d == null ? '' : d === 0 ? 'mesma posição de ' + ant : (d > 0 ? 'subiu ' : 'caiu ') + Math.abs(d) + (Math.abs(d) === 1 ? ' posição' : ' posições') + ' vs ' + ant}</span></div>`; }).join('');
+  const [, nU, cU, mU] = IND[S.gu];
+  const itU = UFS.map((u) => ({n: u, v: refVal(u, S.ano, cU), destaque: u === TO,
+    cor: u === TO ? 'var(--azul)' : REG_DA_UF[u] === 'Norte' ? 'var(--norte-cl)' : 'var(--cinza)'})).filter((i) => i.v != null)
+    .sort((a, b) => mU ? b.v - a.v : a.v - b.v);
+  itU.forEach((i) => { const pos = 1 + itU.filter((o) => mU ? o.v > i.v : o.v < i.v).length; i.tip = `${i.n} · ${pos}º lugar · ${nU}: ${pct(i.v)}`; i.n = pos + 'º ' + i.n; });
+  barrasH($('g-uf'), itU, {ml: 200, lh: 22, ref: refVal('Brasil', S.ano, cU)});
+  linhas($('g-pos'), [{nome: 'Tocantins', cor: 'var(--azul)', grossa: true, pts: D.anos.map((a) => [a, posicao(a, cU, mU)])}], D.anos,
+    {W: 500, H: 260, inverter: true, max: 27, fmt: (v) => v + 'º lugar'});
+  const norte = D.regioes.Norte || [], cores = ['#E07B00', '#8E6CB8', '#2E9C8F', '#B5894B', '#D45D79', '#5B8BD9'];
+  const outros = norte.filter((u) => u !== TO);
+  linhas($('g-norte'), outros.map((u, i) => ({nome: u, cor: cores[i % cores.length], pts: D.anos.map((a) => [a, refVal(u, a, cU)])}))
+    .concat([{nome: TO, cor: 'var(--azul)', grossa: true, pts: D.anos.map((a) => [a, refVal(TO, a, cU)])}]), D.anos, {W: 500, H: 260, zoom: mU});
+  $('leg-norte').innerHTML = outros.map((u, i) => `<span><i style="background:${cores[i % cores.length]}"></i>${u}</span>`).join('') + '<span><i style="background:var(--azul)"></i><b>Tocantins</b></span>';
+
+  // --- Municípios ---
+  const [, n2, c2, m2] = IND[S.g2];
+  const ms = D.municipios.filter((r) => r[1] === S.ano && r[2] === S.etapa && r[c2] != null).sort((a, b) => m2 ? a[c2] - b[c2] : b[c2] - a[c2]).slice(0, 15);
+  barrasH($('g2'), ms.map((r) => ({n: nomeM(r[0]), v: r[c2], cor: m2 ? 'var(--azul)' : 'var(--verm)', tip: `${nomeM(r[0])} · ${n2}: ${pct(r[c2])}`})),
+    {ref: null});
+
+  // --- Escolas ---
+  barrasH($('g3'), D.classes.map((c, i) => ({n: c, v: lista.filter(({t}) => t[8] === i).length, cor: COR_CL[i]})).reverse(), {W: 500, ml: 80, lh: 60, fmt: (v) => String(v)});
+  dispersao($('g4'), lista.filter(({t}) => t[4] != null && t[5] != null).map(({t, e}) => ({x: t[4], y: t[5], c: t[8],
+    tip: `${e[1]} (${D.municipios_nomes[e[2]]}) · reprovação ${pct(t[4])} · abandono ${pct(t[5])} · ${D.classes[t[8]]}`})));
+
+  // --- Lista ---
+  const pl = lista.filter(({t}) => t[8] >= 2).sort((a, b) => b.t[7] - a.t[7] || b.t[5] - a.t[5]);
+  $('lista-resumo').textContent = `${pl.length} escolas nas classes Crítico e Alto (${etapa}, ${S.ano}), da maior para a menor pontuação.`;
+  $('lista').innerHTML = pl.map(({t, e}) => `<tr><td class="l"><span class="cl" style="background:${COR_CL[t[8]]}">${D.classes[t[8]]}</span></td>
+    <td class="l">${esc(e[1])} (${e[0]})</td><td class="l">${esc(D.municipios_nomes[e[2]])}</td><td class="l">${esc(D.redes[e[3]])}</td>
+    <td>${f1(t[3])}</td><td>${f1(t[4])}</td><td>${f1(t[5])}</td><td class="${t[6] >= D.tnr[1] ? 'ruim' : ''}">${f1(t[6])}</td><td>${t[7].toFixed(2).replace('.', ',')}</td></tr>`).join('');
+  window._lista = pl;
+
+  // --- TNR ---
+  const com = lista.filter(({t}) => t[6] != null);
+  $('kpis-tnr').innerHTML = [[`TNR do Tocantins`, pct(refVal(TO, S.ano, 6)), `Brasil: ${pct(refVal('Brasil', S.ano, 6))}`],
+    [`Escolas com TNR ≥ ${D.tnr[0]}%`, com.filter(({t}) => t[6] >= D.tnr[0]).length, 'escolas'],
+    [`Escolas com TNR ≥ ${D.tnr[1]}%`, com.filter(({t}) => t[6] >= D.tnr[1]).length, 'escolas'],
+    ['Aprovação 100% com TNR ≥ 5%', com.filter(({t}) => t[3] === 100 && t[6] >= D.tnr[0]).length, 'escolas']]
+    .map(([n, v, s]) => `<div class="kpi"><small>${n}</small><strong>${v}</strong><span>${s}</span></div>`).join('');
+  barrasH($('g5'), com.filter(({t}) => t[6] >= D.tnr[0]).sort((a, b) => b.t[6] - a.t[6]).slice(0, 15)
+    .map(({t, e}) => ({n: e[1], v: t[6], cor: t[6] >= D.tnr[1] ? 'var(--verm)' : 'var(--c1)', tip: `${e[1]} (${D.municipios_nomes[e[2]]}) · TNR ${pct(t[6])}`})));
+}
+
+// ---------- download e dica ----------
+$('baixar').addEventListener('click', () => {
+  const cab = ['classe', 'codigo_inep', 'escola', 'municipio', 'rede', 'etapa', 'ano', 'aprovacao', 'reprovacao', 'abandono', 'tnr', 'risco'];
+  const lin = window._lista.map(({t, e}) => [D.classes[t[8]], e[0], e[1], D.municipios_nomes[e[2]], D.redes[e[3]], D.etapas[S.etapa], S.ano, f1(t[3]), f1(t[4]), f1(t[5]), f1(t[6]), f1(t[7])]);
+  const csv = '﻿' + [cab].concat(lin).map((l) => l.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
+  a.download = `escolas_prioritarias_${S.ano}.csv`; a.click();
+});
+const tip = $('tip');
+document.addEventListener('pointermove', (e) => {
+  const h = e.target.closest && e.target.closest('[data-tip]');
+  if (!h) { tip.style.display = 'none'; return; }
+  tip.textContent = h.getAttribute('data-tip'); tip.style.display = 'block';
+  let x = e.clientX + 14; if (x + tip.offsetWidth > innerWidth - 8) x = e.clientX - tip.offsetWidth - 14;
+  tip.style.left = x + 'px'; tip.style.top = e.clientY + 14 + 'px';
+});
+desenhar();
+const inicio = location.hash.slice(1); if (inicio && $(inicio) && $(inicio).classList.contains('aba')) abrir(inicio);
+</script>
+</body>
+</html>

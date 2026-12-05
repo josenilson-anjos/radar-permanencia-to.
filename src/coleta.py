@@ -1,0 +1,30 @@
+"""Coleta: localiza as planilhas do INEP baixadas em data/raw.
+
+Baixe os arquivos em gov.br/inep > Dados e Estatísticas > Indicadores Educacionais
+e coloque em data/raw (pode manter as subpastas originais):
+    tx_rend_escolas_AAAA.xlsx              Taxas de Rendimento por escola
+    tx_rend_municipios_AAAA.xlsx           Taxas de Rendimento por município
+    tx_rend_brasil_regioes_ufs_AAAA.xlsx   Taxas de Rendimento Brasil/regiões/UFs
+    tnr_escolas_AAAA.xlsx                  Taxa de Não Resposta por escola
+    tnr_brasil_regioes_ufs_AAAA.xlsx       Taxa de Não Resposta Brasil/regiões/UFs
+"""
+import re
+from pathlib import Path
+
+PREFIXOS = ["tx_rend_escolas", "tx_rend_municipios", "tx_rend_brasil_regioes_ufs", "tnr_escolas", "tnr_brasil_regioes_ufs"]
+
+
+def localizar_arquivos(pasta_raw):
+    """Retorna {prefixo: {ano: caminho}} com os .xlsx encontrados (busca em subpastas)."""
+    achados = {p: {} for p in PREFIXOS}
+    for arq in Path(pasta_raw).rglob("*.xlsx"):
+        for prefixo in PREFIXOS:
+            m = re.fullmatch(rf"{prefixo}_(\d{{4}})\.xlsx", arq.name, flags=re.IGNORECASE)
+            if m:
+                achados[prefixo][int(m.group(1))] = arq
+    return {p: dict(sorted(a.items())) for p, a in achados.items()}
+
+
+if __name__ == "__main__":
+    for prefixo, anos in localizar_arquivos("data/raw").items():
+        print(f"{prefixo}: {list(anos) or 'nenhum arquivo'}")
