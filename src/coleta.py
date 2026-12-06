@@ -7,11 +7,15 @@ e coloque em data/raw (pode manter as subpastas originais):
     tx_rend_brasil_regioes_ufs_AAAA.xlsx   Taxas de Rendimento Brasil/regiões/UFs
     tnr_escolas_AAAA.xlsx                  Taxa de Não Resposta por escola
     tnr_brasil_regioes_ufs_AAAA.xlsx       Taxa de Não Resposta Brasil/regiões/UFs
+    TDI_ESCOLAS_AAAA.xlsx                  Distorção idade-série por escola
+    TDI_MUNICIPIOS_AAAA.xlsx               Distorção idade-série por município
+    TDI_BRASIL_REGIOES_UFS_AAAA.xlsx       Distorção idade-série Brasil/regiões/UFs
 """
 import re
 from pathlib import Path
 
-PREFIXOS = ["tx_rend_escolas", "tx_rend_municipios", "tx_rend_brasil_regioes_ufs", "tnr_escolas", "tnr_brasil_regioes_ufs"]
+PREFIXOS = ["tx_rend_escolas", "tx_rend_municipios", "tx_rend_brasil_regioes_ufs", "tnr_escolas", "tnr_brasil_regioes_ufs",
+            "tdi_escolas", "tdi_municipios", "tdi_brasil_regioes_ufs"]
 
 
 def localizar_arquivos(pasta_raw):

@@ -69,10 +69,10 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
 <main>
 <header>
   <h1>Indicadores Educacionais – Tocantins</h1>
-  <p>Taxas de Rendimento e Taxa de Não Resposta (INEP/Censo Escolar) · <span id="gerado"></span></p>
+  <p>Taxas de Rendimento, Distorção Idade-Série e Taxa de Não Resposta (INEP/Censo Escolar) · <span id="gerado"></span></p>
   <p class="autor">Josenilson dos Anjos</p>
 </header>
-<p class="intro">Este painel reúne os indicadores de rendimento escolar do Tocantins (<b>aprovação</b>, <b>reprovação</b> e <b>abandono</b>) e a <b>Taxa de Não Resposta (TNR)</b>, publicados pelo INEP com base no Censo Escolar de 2021 a 2025. Os resultados podem ser vistos para o estado, comparados com as regiões e os demais estados e detalhados por município e por escola, nas etapas Anos Iniciais e Anos Finais do Ensino Fundamental e Ensino Médio. Na aba <b>Buscar</b>, é possível consultar uma escola ou um município específico. Todos os dados são públicos e agregados.</p>
+<p class="intro">Este painel reúne os indicadores de rendimento escolar do Tocantins (<b>aprovação</b>, <b>reprovação</b> e <b>abandono</b>), a <b>distorção idade-série (TDI)</b> e a <b>Taxa de Não Resposta (TNR)</b>, publicados pelo INEP com base no Censo Escolar de 2021 a 2025. Os resultados podem ser vistos para o estado, comparados com as regiões e os demais estados e detalhados por município e por escola, nas etapas Anos Iniciais e Anos Finais do Ensino Fundamental e Ensino Médio. Na aba <b>Buscar</b>, é possível consultar uma escola ou um município específico. Todos os dados são públicos e agregados.</p>
 
 <div class="topo">
   <nav class="abas" role="tablist">
@@ -100,7 +100,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
   <div class="kpis" id="kpis"></div>
   <p class="fonte" id="kpi-nota"></p>
   <p class="ftit"><b>Gráfico 1</b> – Tocantins, Região Norte e Brasil – 2021 a 2025</p>
-  <div class="botoes" data-grupo="g1" data-n="4"></div>
+  <div class="botoes" data-grupo="g1" data-n="5"></div>
   <div class="leg"><span><i style="background:var(--azul)"></i>Tocantins</span><span><i style="background:var(--norte)"></i>Região Norte</span><span><i style="background:var(--ref)"></i>Brasil</span><span><i style="background:#EDEDED"></i>Pandemia (2021–2022)</span></div>
   <div class="painel" id="g1"></div>
   <p class="fonte">Fonte: INEP/Censo Escolar, Taxas de Rendimento e Taxa de Não Resposta 2021–2025.</p>
@@ -118,7 +118,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
     <div class="kpis" id="f-kpis"></div>
     <p class="fonte" id="f-nota"></p>
     <p class="ftit"><b>Gráfico 11</b> – Evolução – <span id="f-tit"></span></p>
-    <div class="botoes" data-grupo="gb" data-n="4"></div>
+    <div class="botoes" data-grupo="gb" data-n="5"></div>
     <div class="leg" id="f-leg"></div>
     <div class="painel" id="g-busca"></div>
     <p class="ftit"><b>Gráfico 12</b> – Etapas de ensino – <span id="f-tit2"></span></p>
@@ -131,7 +131,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
 <section class="aba" id="a-reg" hidden>
   <h2>Desempenho por região</h2>
   <div class="destaque" id="reg-resumo"></div>
-  <div class="botoes" data-grupo="gr" data-n="4"></div>
+  <div class="botoes" data-grupo="gr" data-n="5"></div>
   <div class="g2">
     <div><p class="ftit"><b>Gráfico 2</b> – Regiões, Brasil e Tocantins – <span class="t-sel"></span></p><div class="painel" id="g-reg"></div></div>
     <div><p class="ftit"><b>Gráfico 3</b> – Evolução das regiões – 2021 a 2025</p><div class="painel" id="g-reg-ev"></div><div class="leg" id="leg-reg"></div></div>
@@ -143,7 +143,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
 <section class="aba" id="a-uf" hidden>
   <h2>Desempenho por estado</h2>
   <div class="kpis" id="kpis-uf"></div>
-  <div class="botoes" data-grupo="gu" data-n="4"></div>
+  <div class="botoes" data-grupo="gu" data-n="5"></div>
   <p class="ftit"><b>Gráfico 4</b> – Ranking das 27 unidades da Federação – <span class="t-sel"></span></p>
   <div class="leg"><span><i style="background:var(--azul)"></i>Tocantins</span><span><i style="background:var(--norte-cl)"></i>Demais estados da Região Norte</span><span><i style="background:var(--cinza)"></i>Outros estados</span><span><i style="background:var(--ref);height:2px;vertical-align:3px"></i>Brasil</span></div>
   <div class="painel" id="g-uf"></div>
@@ -158,7 +158,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
 <section class="aba" id="a-mun" hidden>
   <h2>Municípios do Tocantins</h2>
   <p class="ftit"><b>Gráfico 7</b> – 15 municípios com a situação mais desfavorável – <span class="t-sel2"></span></p>
-  <div class="botoes" data-grupo="g2" data-n="3"></div>
+  <div class="botoes" data-grupo="g2" data-n="4"></div>
   <div class="painel" id="g2"></div>
   <p class="fonte">Fonte: INEP/Censo Escolar, Taxas de Rendimento por município e rede (filtro Rede). Municípios sem matrícula na rede escolhida não aparecem.</p>
 </section>
@@ -170,15 +170,17 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
     <div><p class="ftit"><b>Gráfico 8</b> – Escolas por classe de risco</p><div class="painel" id="g3"></div></div>
     <div><p class="ftit"><b>Gráfico 9</b> – Abandono × reprovação por escola</p><div class="painel" id="g4"></div></div>
   </div>
+  <p class="ftit"><b>Gráfico 13</b> – Abandono × distorção idade-série por escola</p>
+  <div class="painel" id="g-tdi"></div>
   <div class="leg" id="leg-classes"></div>
-  <p class="fonte">Cada ponto é uma escola. Em escolas pequenas, um aluno pode valer 10 p.p. ou mais.</p>
+  <p class="fonte">Cada ponto é uma escola (cor = classe de risco). Em escolas pequenas, um aluno pode valer 10 p.p. ou mais. TDI: INEP, Distorção Idade-Série por escola.</p>
 </section>
 
 <!-- LISTA -->
 <section class="aba" id="a-lista" hidden>
   <h2>Lista prioritária</h2>
   <p class="nota" id="lista-resumo"></p>
-  <div class="tw"><table><thead><tr><th class="l">Classe</th><th class="l">Escola (código INEP)</th><th class="l">Município</th><th class="l">Rede</th><th>Aprov. %</th><th>Reprov. %</th><th>Aband. %</th><th>TNR %</th><th>Risco</th></tr></thead><tbody id="lista"></tbody></table></div>
+  <div class="tw"><table><thead><tr><th class="l">Classe</th><th class="l">Escola (código INEP)</th><th class="l">Município</th><th class="l">Rede</th><th>Aprov. %</th><th>Reprov. %</th><th>Aband. %</th><th>TDI %</th><th>TNR %</th><th>Risco</th></tr></thead><tbody id="lista"></tbody></table></div>
   <p><button class="btn" id="baixar">Baixar lista (CSV)</button></p>
 </section>
 
@@ -194,7 +196,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
 <!-- METODOLOGIA -->
 <section class="aba" id="a-met" hidden>
   <h2>Nota metodológica</h2>
-  <p class="nota"><b>Índice de Risco</b> = 0,5 × abandono + 0,3 × reprovação (taxas do INEP). <b>Classes:</b> Baixo (0), Moderado (até 1,5), Alto (1,5 a 3) e Crítico (acima de 3; ex.: abandono de 6% ou reprovação de 10%). A <b>TNR</b> não entra no índice: indica atenção a partir de 5% e dado pouco confiável a partir de 10%.</p>
+  <p class="nota"><b>Índice de Risco</b> = 0,5 × abandono + 0,3 × reprovação (taxas do INEP). <b>Classes:</b> Baixo (0), Moderado (até 1,5), Alto (1,5 a 3) e Crítico (acima de 3; ex.: abandono de 6% ou reprovação de 10%). A <b>distorção idade-série (TDI)</b> é a publicada pelo INEP (percentual de alunos com 2 anos ou mais de atraso escolar) e também não entra no índice. A <b>TNR</b> não entra no índice: indica atenção a partir de 5% e dado pouco confiável a partir de 10%.</p>
   <p class="nota">Taxas de Brasil, regiões, estados e municípios são as publicadas pelo INEP (total das localizações). O filtro <b>Rede</b> vale para Tocantins, municípios, escolas e busca; nas abas Regiões e Estados as taxas são de todas as redes. No ranking dos estados, 1º lugar é a melhor situação; empates recebem a mesma posição. 2021 e 2022 foram anos de pandemia; para tendência, prefira 2023 em diante. Somente dados públicos e agregados; nenhum dado nominal de aluno.</p>
 </section>
 
@@ -205,7 +207,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
 <script>
 const D = /*__DADOS__*/null;
 // [chave, nome, coluna em referencia/taxas, maior é melhor?]
-const IND = [['abandono', 'Abandono', 5, false], ['reprovacao', 'Reprovação', 4, false], ['aprovacao', 'Aprovação', 3, true], ['tnr', 'Taxa de Não Resposta', 6, false]];
+const IND = [['abandono', 'Abandono', 5, false], ['reprovacao', 'Reprovação', 4, false], ['aprovacao', 'Aprovação', 3, true], ['tdi', 'Distorção idade-série', 9, false], ['tnr', 'Taxa de Não Resposta', 6, false]];
 const COR_CL = ['var(--c0)', 'var(--c1)', 'var(--c2)', 'var(--c3)'];
 const COR_REG = {Norte: 'var(--norte)', Nordeste: '#8E6CB8', Sudeste: '#2E9C8F', Sul: '#5B8BD9', 'Centro-Oeste': '#B5894B'};
 const TO = 'Tocantins';
@@ -306,15 +308,15 @@ function barrasH(el, itens, opt = {}) {
   if (opt.ref != null) s += `<line x1="${sx(opt.ref)}" x2="${sx(opt.ref)}" y1="0" y2="${H}" stroke="var(--ref)" stroke-width="2" stroke-dasharray="5 3"/><text x="${sx(opt.ref) + 4}" y="${H - 4}" style="fill:var(--ref)">Brasil ${fmt(opt.ref)}</text>`;
   el.innerHTML = s + '</svg>';
 }
-function dispersao(el, pts) {
-  const W = 500, H = 300, m = {l: 40, r: 12, t: 10, b: 34};
+function dispersao(el, pts, rx = 'Reprovação (%)', ry = 'Abandono (%)', W = 500) {
+  const H = 300, m = {l: 40, r: 12, t: 10, b: 34};
   const mx = Math.max(10, ...pts.map((p) => p.x)), my = Math.max(10, ...pts.map((p) => p.y));
   const x = (v) => m.l + v / mx * (W - m.l - m.r), y = (v) => H - m.b - v / my * (H - m.t - m.b);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
   for (let i = 0; i <= 4; i++) { const vx = mx * i / 4, vy = my * i / 4;
     s += `<line x1="${x(vx)}" x2="${x(vx)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grade)"/><text x="${x(vx)}" y="${H - m.b + 14}" text-anchor="middle">${Math.round(vx)}</text>`;
     s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(vy)}" y2="${y(vy)}" stroke="var(--grade)"/><text x="${m.l - 5}" y="${y(vy) + 4}" text-anchor="end">${Math.round(vy)}</text>`; }
-  s += `<text x="${(W + m.l) / 2}" y="${H - 3}" text-anchor="middle">Reprovação (%)</text><text transform="translate(11 ${H / 2}) rotate(-90)" text-anchor="middle">Abandono (%)</text>`;
+  s += `<text x="${(W + m.l) / 2}" y="${H - 3}" text-anchor="middle">${rx}</text><text transform="translate(11 ${H / 2}) rotate(-90)" text-anchor="middle">${ry}</text>`;
   pts.sort((a, b) => a.c - b.c).forEach((p) => { s += `<circle cx="${x(p.x)}" cy="${y(p.y)}" r="${p.c >= 2 ? 4.5 : 3.5}" fill="${COR_CL[p.c]}" fill-opacity=".85" data-tip="${esc(p.tip)}"/>`; });
   el.innerHTML = s + '</svg>';
 }
@@ -328,7 +330,7 @@ function desenhar() {
 
   // --- Tocantins ---
   let k = '';
-  for (const [, nome, col, maior] of IND.slice(0, 3)) {
+  for (const [, nome, col, maior] of IND.slice(0, 4)) {
     const v = nomeMun ? munVal(S.mun, S.ano, col) : refVal(TO, S.ano, col, S.etapa, S.rede), va = nomeMun ? munVal(S.mun, ant, col) : refVal(TO, ant, col, S.etapa, S.rede);
     const comp = nomeMun ? refVal(TO, S.ano, col, S.etapa, S.rede) : refVal('Brasil', S.ano, col, S.etapa, S.rede), d = v != null && va != null ? Math.round((v - va) * 10) / 10 : null;
     const cls = d == null || d === 0 ? '' : (maior ? d > 0 : d < 0) ? 'bom' : 'ruim';
@@ -388,13 +390,15 @@ function desenhar() {
   barrasH($('g3'), D.classes.map((c, i) => ({n: c, v: lista.filter(({t}) => t[8] === i).length, cor: COR_CL[i]})).reverse(), {W: 500, ml: 80, lh: 60, fmt: (v) => String(v)});
   dispersao($('g4'), lista.filter(({t}) => t[4] != null && t[5] != null).map(({t, e}) => ({x: t[4], y: t[5], c: t[8],
     tip: `${e[1]} (${D.municipios_nomes[e[2]]}) · reprovação ${pct(t[4])} · abandono ${pct(t[5])} · ${D.classes[t[8]]}`})));
+  dispersao($('g-tdi'), lista.filter(({t}) => t[9] != null && t[5] != null).map(({t, e}) => ({x: t[9], y: t[5], c: t[8],
+    tip: `${e[1]} (${D.municipios_nomes[e[2]]}) · distorção idade-série ${pct(t[9])} · abandono ${pct(t[5])} · ${D.classes[t[8]]}`})), 'Distorção idade-série (%)', 'Abandono (%)', 1000);
 
   // --- Lista ---
   const pl = lista.filter(({t}) => t[8] >= 2).sort((a, b) => b.t[7] - a.t[7] || b.t[5] - a.t[5]);
   $('lista-resumo').textContent = `${pl.length} escolas nas classes Crítico e Alto (${etapa}, ${S.ano}), da maior para a menor pontuação.`;
   $('lista').innerHTML = pl.map(({t, e}) => `<tr><td class="l"><span class="cl" style="background:${COR_CL[t[8]]}">${D.classes[t[8]]}</span></td>
     <td class="l">${esc(e[1])} (${e[0]})</td><td class="l">${esc(D.municipios_nomes[e[2]])}</td><td class="l">${esc(D.redes[e[3]])}</td>
-    <td>${f1(t[3])}</td><td>${f1(t[4])}</td><td>${f1(t[5])}</td><td class="${t[6] >= D.tnr[1] ? 'ruim' : ''}">${f1(t[6])}</td><td>${t[7].toFixed(2).replace('.', ',')}</td></tr>`).join('');
+    <td>${f1(t[3])}</td><td>${f1(t[4])}</td><td>${f1(t[5])}</td><td>${f1(t[9])}</td><td class="${t[6] >= D.tnr[1] ? 'ruim' : ''}">${f1(t[6])}</td><td>${t[7].toFixed(2).replace('.', ',')}</td></tr>`).join('');
   window._lista = pl;
   desenharBusca();
 
@@ -464,8 +468,8 @@ function desenharBusca() {
 
 // ---------- download e dica ----------
 $('baixar').addEventListener('click', () => {
-  const cab = ['classe', 'codigo_inep', 'escola', 'municipio', 'rede', 'etapa', 'ano', 'aprovacao', 'reprovacao', 'abandono', 'tnr', 'risco'];
-  const lin = window._lista.map(({t, e}) => [D.classes[t[8]], e[0], e[1], D.municipios_nomes[e[2]], D.redes[e[3]], D.etapas[S.etapa], S.ano, f1(t[3]), f1(t[4]), f1(t[5]), f1(t[6]), f1(t[7])]);
+  const cab = ['classe', 'codigo_inep', 'escola', 'municipio', 'rede', 'etapa', 'ano', 'aprovacao', 'reprovacao', 'abandono', 'tdi', 'tnr', 'risco'];
+  const lin = window._lista.map(({t, e}) => [D.classes[t[8]], e[0], e[1], D.municipios_nomes[e[2]], D.redes[e[3]], D.etapas[S.etapa], S.ano, f1(t[3]), f1(t[4]), f1(t[5]), f1(t[9]), f1(t[6]), f1(t[7])]);
   const csv = '﻿' + [cab].concat(lin).map((l) => l.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
   a.download = `escolas_prioritarias_${S.ano}.csv`; a.click();

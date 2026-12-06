@@ -5,9 +5,11 @@ Uso:
     python src/limpeza.py --raw "C:/.../Indicadores Educacionais" --uf TO
 
 Saídas (formato longo, uma linha por unidade x ano x etapa):
-    data/processed/escolas.parquet     aprovacao, reprovacao, abandono, tnr por escola
-    data/processed/municipios.parquet  aprovacao, reprovacao, abandono por município e rede
-    data/processed/referencia.parquet  Brasil, 5 regiões e 27 UFs por rede (rendimento e TNR)
+    data/processed/escolas.parquet     aprovacao, reprovacao, abandono, tnr, tdi por escola
+    data/processed/municipios.parquet  aprovacao, reprovacao, abandono, tdi por município e rede
+    data/processed/referencia.parquet  Brasil, 5 regiões e 27 UFs por rede (rendimento, TNR e TDI)
+
+TDI = taxa de distorção idade-série do INEP (colunas FUN_AI_CAT_0, FUN_AF_CAT_0 e MED_CAT_0).
 """
 import argparse
 from pathlib import Path
@@ -33,6 +35,7 @@ REGIOES = {
     "Centro-Oeste": ["Mato Grosso do Sul", "Mato Grosso", "Goiás", "Distrito Federal"],
 }
 REGIAO_DA_UF = {uf: reg for reg, ufs in REGIOES.items() for uf in ufs}
+TDI_ETAPA = {"FUN_AI_CAT_0": "EF Anos Iniciais", "FUN_AF_CAT_0": "EF Anos Finais", "MED_CAT_0": "Ensino Médio"}
 
 
 def ler_planilha_inep(caminho, uf=None):
@@ -62,6 +65,30 @@ def para_formato_longo(df, chaves):
     return largo.rename(columns=NOMES)
 
 
+def tdi_longo(df, chaves):
+    """Converte as colunas de TDI por etapa (FUN_AI_CAT_0, FUN_AF_CAT_0, MED_CAT_0) em linhas."""
+    longo = df.melt(id_vars=chaves, value_vars=[c for c in TDI_ETAPA if c in df.columns], var_name="coluna", value_name="tdi")
+    longo["etapa"] = longo["coluna"].map(TDI_ETAPA)
+    longo["tdi"] = pd.to_numeric(longo["tdi"], errors="coerce")
+    return longo.drop(columns="coluna").dropna(subset=["tdi"]).rename(columns=NOMES)
+
+
+def ler_tdi(arquivos, chaves, uf=None):
+    """Lê as planilhas de TDI de todos os anos (só o total das localizações quando houver NO_CATEGORIA por unidade)."""
+    partes = []
+    for ano, arq in arquivos.items():
+        print(f"Lendo TDI {arq.name}...")
+        df = ler_planilha_inep(arq, uf)
+        if "UNIDGEO" in df.columns:
+            df["UNIDGEO"] = df["UNIDGEO"].str.strip()
+        partes.append(tdi_longo(df, chaves))
+    if not partes:
+        return None
+    t = pd.concat(partes, ignore_index=True)
+    t["ano"] = t["ano"].astype(int)
+    return t
+
+
 def tratar(pasta_raw, pasta_saida, uf="TO"):
     arqs = localizar_arquivos(pasta_raw)
     if not arqs["tx_rend_escolas"]:
@@ -81,6 +108,10 @@ def tratar(pasta_raw, pasta_saida, uf="TO"):
         escolas.append(rend)
     escolas = pd.concat(escolas, ignore_index=True)
     escolas[["ano", "cod_municipio", "cod_escola"]] = escolas[["ano", "cod_municipio", "cod_escola"]].astype(int)
+    tdi = ler_tdi(arqs["tdi_escolas"], ["NU_ANO_CENSO", "CO_ENTIDADE"], uf)
+    if tdi is not None:
+        tdi["cod_escola"] = tdi["cod_escola"].astype(int)
+        escolas = escolas.merge(tdi, on=["ano", "cod_escola", "etapa"], how="left")
     escolas.to_parquet(saida / "escolas.parquet", index=False)
 
     # Municípios: total das localizações, por rede (Total, Federal, Estadual, Municipal, Privada, Pública)
@@ -93,6 +124,11 @@ def tratar(pasta_raw, pasta_saida, uf="TO"):
         m = pd.concat(municipios, ignore_index=True)
         m = m[m["localizacao"] == "Total"].drop(columns=["localizacao"])
         m[["ano", "cod_municipio"]] = m[["ano", "cod_municipio"]].astype(int)
+        tdi = ler_tdi(arqs["tdi_municipios"], ["NU_ANO_CENSO", "CO_MUNICIPIO", "NO_CATEGORIA", "NO_DEPENDENCIA"], uf)
+        if tdi is not None:
+            tdi = tdi[tdi["localizacao"] == "Total"].drop(columns="localizacao")
+            tdi["cod_municipio"] = tdi["cod_municipio"].astype(int)
+            m = m.merge(tdi, on=["ano", "cod_municipio", "rede", "etapa"], how="left")
         m.to_parquet(saida / "municipios.parquet", index=False)
 
     # Referência: Brasil, regiões e UFs (total das localizações, por rede), rendimento + TNR
@@ -110,6 +146,10 @@ def tratar(pasta_raw, pasta_saida, uf="TO"):
     if referencia:
         r = pd.concat(referencia, ignore_index=True).drop(columns=["localizacao"])
         r["ano"] = r["ano"].astype(int)
+        tdi = ler_tdi(arqs["tdi_brasil_regioes_ufs"], ["NU_ANO_CENSO", "UNIDGEO", "NO_CATEGORIA", "NO_DEPENDENCIA"])
+        if tdi is not None:
+            tdi = tdi[tdi["localizacao"] == "Total"].drop(columns="localizacao")
+            r = r.merge(tdi, on=["ano", "unidade", "rede", "etapa"], how="left")
         r["nivel"] = r["unidade"].map(lambda u: "Brasil" if u == "Brasil" else "Região" if u in REGIOES else "UF")
         r["regiao"] = r["unidade"].map(lambda u: u if u in REGIOES else REGIAO_DA_UF.get(u))
         r.to_parquet(saida / "referencia.parquet", index=False)

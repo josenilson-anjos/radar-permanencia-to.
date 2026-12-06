@@ -1,6 +1,6 @@
 # Indicadores Educacionais — Tocantins
 
-Painel aberto com os indicadores de rendimento escolar do Tocantins (aprovação, reprovação, abandono e Taxa de Não Resposta), feito com dados públicos do INEP. Permite comparar o estado com regiões e demais UFs e buscar qualquer escola ou município.
+Painel aberto com os indicadores de rendimento escolar do Tocantins (aprovação, reprovação, abandono, distorção idade-série e Taxa de Não Resposta), feito com dados públicos do INEP. Permite comparar o estado com regiões e demais UFs e buscar qualquer escola ou município.
 
 **Painel online:** https://indicadores-educacionais-to.netlify.app
 
@@ -19,6 +19,9 @@ Fonte: [INEP — Indicadores Educacionais](https://www.gov.br/inep/pt-br/acesso-
 | `tx_rend_brasil_regioes_ufs_AAAA.xlsx` | Brasil, 5 regiões e 27 UFs (comparação com o Tocantins) |
 | `tnr_escolas_AAAA.xlsx` | Taxa de Não Resposta por escola |
 | `tnr_brasil_regioes_ufs_AAAA.xlsx` | Taxa de Não Resposta de Brasil, regiões e UFs |
+| `TDI_ESCOLAS_AAAA.xlsx` | Distorção idade-série por escola |
+| `TDI_MUNICIPIOS_AAAA.xlsx` | Distorção idade-série por município e rede |
+| `TDI_BRASIL_REGIOES_UFS_AAAA.xlsx` | Distorção idade-série de Brasil, regiões e UFs |
 
 Etapas: EF Anos Iniciais, EF Anos Finais e Ensino Médio. Somente dados públicos e agregados; nenhum dado nominal de aluno (LGPD).
 
