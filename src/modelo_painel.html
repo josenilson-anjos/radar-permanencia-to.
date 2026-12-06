@@ -90,7 +90,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
     <label>Ano<select id="f-ano"></select></label>
     <label>Etapa<select id="f-etapa"></select></label>
     <label class="so-to">Município<select id="f-mun"></select></label>
-    <label class="so-to">Rede<select id="f-rede"></select></label>
+    <label class="so-rede">Rede<select id="f-rede"></select></label>
   </div>
 </div>
 
@@ -109,7 +109,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
 <!-- BUSCA -->
 <section class="aba" id="a-busca" hidden>
   <h2>Buscar escola ou município</h2>
-  <p class="nota">Digite o nome do município, o nome da escola ou o código INEP (pelo menos 3 caracteres) e escolha um resultado. Ano e etapa seguem os filtros acima.</p>
+  <p class="nota">Digite o nome do município, o nome da escola ou o código INEP (pelo menos 3 caracteres) e escolha um resultado. Ano, etapa e rede seguem os filtros acima (para escola, a comparação usa a rede da própria escola).</p>
   <input id="busca" type="search" placeholder="Ex.: Palmas, Araguaína ou nome/código da escola" autocomplete="off">
   <div class="res" id="busca-res"></div>
   <div id="ficha" hidden>
@@ -123,7 +123,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
     <div class="painel" id="g-busca"></div>
     <p class="ftit"><b>Gráfico 12</b> – Etapas de ensino – <span id="f-tit2"></span></p>
     <div class="painel" id="g-busca-et"></div>
-    <p class="fonte">Fonte: INEP/Censo Escolar. Taxas de município: todas as redes. O INEP não publica TNR por município.</p>
+    <p class="fonte">Fonte: INEP/Censo Escolar. Taxas de município e estado por rede, conforme publicadas pelo INEP. O INEP não publica TNR por município.</p>
   </div>
 </section>
 
@@ -160,7 +160,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
   <p class="ftit"><b>Gráfico 7</b> – 15 municípios com a situação mais desfavorável – <span class="t-sel2"></span></p>
   <div class="botoes" data-grupo="g2" data-n="3"></div>
   <div class="painel" id="g2"></div>
-  <p class="fonte">Fonte: INEP/Censo Escolar, Taxas de Rendimento por município (todas as redes).</p>
+  <p class="fonte">Fonte: INEP/Censo Escolar, Taxas de Rendimento por município e rede (filtro Rede). Municípios sem matrícula na rede escolhida não aparecem.</p>
 </section>
 
 <!-- ESCOLAS -->
@@ -195,7 +195,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
 <section class="aba" id="a-met" hidden>
   <h2>Nota metodológica</h2>
   <p class="nota"><b>Índice de Risco</b> = 0,5 × abandono + 0,3 × reprovação (taxas do INEP). <b>Classes:</b> Baixo (0), Moderado (até 1,5), Alto (1,5 a 3) e Crítico (acima de 3; ex.: abandono de 6% ou reprovação de 10%). A <b>TNR</b> não entra no índice: indica atenção a partir de 5% e dado pouco confiável a partir de 10%.</p>
-  <p class="nota">Taxas de Brasil, regiões, estados e municípios são as publicadas pelo INEP (todas as redes e localizações). No ranking dos estados, 1º lugar é a melhor situação; empates recebem a mesma posição. 2021 e 2022 foram anos de pandemia; para tendência, prefira 2023 em diante. Somente dados públicos e agregados; nenhum dado nominal de aluno.</p>
+  <p class="nota">Taxas de Brasil, regiões, estados e municípios são as publicadas pelo INEP (total das localizações). O filtro <b>Rede</b> vale para Tocantins, municípios, escolas e busca; nas abas Regiões e Estados as taxas são de todas as redes. No ranking dos estados, 1º lugar é a melhor situação; empates recebem a mesma posição. 2021 e 2022 foram anos de pandemia; para tendência, prefira 2023 em diante. Somente dados públicos e agregados; nenhum dado nominal de aluno.</p>
 </section>
 
 <footer>Indicadores Educacionais – Tocantins · Josenilson dos Anjos · Fonte: INEP/Censo Escolar (dados públicos)</footer>
@@ -225,6 +225,7 @@ function abrir(id) {
   document.querySelectorAll('.abas button').forEach((b) => b.classList.toggle('on', b.dataset.aba === id));
   const soTO = !['a-reg', 'a-uf', 'a-busca'].includes(id);
   document.querySelectorAll('.so-to').forEach((l) => l.classList.toggle('off', !soTO));
+  document.querySelectorAll('.so-rede').forEach((l) => l.classList.toggle('off', ['a-reg', 'a-uf'].includes(id)));
   history.replaceState(null, '', '#' + id);
 }
 document.querySelectorAll('.abas button').forEach((b) => b.addEventListener('click', () => abrir(b.dataset.aba)));
@@ -243,8 +244,12 @@ $('gerado').textContent = 'atualizado em ' + D.gerado;
 $('leg-classes').innerHTML = D.classes.map((c, i) => `<span><i style="background:${COR_CL[i]}"></i>${c}</span>`).join('');
 
 // ---------- acesso aos dados ----------
-const refVal = (u, ano, col, et = S.etapa) => { const r = D.referencia.find((x) => x[0] === u && x[1] === ano && x[2] === et); return r ? r[col] : null; };
-const munVal = (m, ano, col, et = S.etapa) => { const r = D.municipios.find((x) => x[0] === m && x[1] === ano && x[2] === et); return r && r[col] != null ? r[col] : null; };
+// rede: -1 = total das redes (padrão em Regiões e Estados); nas demais abas segue o filtro Rede
+const REF = new Map(D.referencia.map((r) => [r[0] + '|' + r[1] + '|' + r[2] + '|' + r[7], r]));
+const MUN = new Map(D.municipios.map((r) => [r[0] + '|' + r[1] + '|' + r[2] + '|' + r[7], r]));
+const refVal = (u, ano, col, et = S.etapa, rede = -1) => { const r = REF.get(u + '|' + ano + '|' + et + '|' + rede); return r && r[col] != null ? r[col] : null; };
+const munVal = (m, ano, col, et = S.etapa, rede = S.rede) => { const r = MUN.get(m + '|' + ano + '|' + et + '|' + rede); return r && r[col] != null ? r[col] : null; };
+const nomeRede = (r = S.rede) => r < 0 ? 'todas as redes' : 'rede ' + D.redes[r].toLowerCase();
 const TX = new Map(D.taxas.map((t) => [t[0] + '|' + t[1] + '|' + t[2], t]));
 const escVal = (i, ano, col, et = S.etapa) => { const t = TX.get(i + '|' + ano + '|' + et); return t && t[col] != null ? t[col] : null; };
 const nomeM = (c) => typeof c === 'number' ? D.municipios_nomes[c] : c;
@@ -318,23 +323,23 @@ function dispersao(el, pts) {
 function desenhar() {
   const etapa = D.etapas[S.etapa], ant = S.ano - 1;
   document.querySelectorAll('.t-sel').forEach((e) => { e.textContent = `${IND[e.closest('section').id === 'a-reg' ? S.gr : S.gu][1]} · ${etapa} · ${S.ano}`; });
-  document.querySelectorAll('.t-sel2').forEach((e) => { e.textContent = `${IND[S.g2][1]} · ${etapa} · ${S.ano}`; });
+  document.querySelectorAll('.t-sel2').forEach((e) => { e.textContent = `${IND[S.g2][1]} · ${etapa} · ${S.ano} · ${nomeRede()}`; });
   const lista = escolasFiltradas(), nomeMun = S.mun >= 0 ? D.municipios_nomes[S.mun] : null;
 
   // --- Tocantins ---
   let k = '';
   for (const [, nome, col, maior] of IND.slice(0, 3)) {
-    const v = nomeMun ? munVal(S.mun, S.ano, col) : refVal(TO, S.ano, col), va = nomeMun ? munVal(S.mun, ant, col) : refVal(TO, ant, col);
-    const comp = nomeMun ? refVal(TO, S.ano, col) : refVal('Brasil', S.ano, col), d = v != null && va != null ? Math.round((v - va) * 10) / 10 : null;
+    const v = nomeMun ? munVal(S.mun, S.ano, col) : refVal(TO, S.ano, col, S.etapa, S.rede), va = nomeMun ? munVal(S.mun, ant, col) : refVal(TO, ant, col, S.etapa, S.rede);
+    const comp = nomeMun ? refVal(TO, S.ano, col, S.etapa, S.rede) : refVal('Brasil', S.ano, col, S.etapa, S.rede), d = v != null && va != null ? Math.round((v - va) * 10) / 10 : null;
     const cls = d == null || d === 0 ? '' : (maior ? d > 0 : d < 0) ? 'bom' : 'ruim';
     k += `<div class="kpi"><small>${nome}</small><strong>${pct(v)}</strong><span class="${cls}">${d == null ? '' : pp(d) + ' vs ' + ant}</span><br><span>${nomeMun ? 'Tocantins' : 'Brasil'}: ${pct(comp)}</span></div>`;
   }
   k += `<div class="kpi"><small>Escolas Crítico ou Alto</small><strong>${lista.filter(({t}) => t[8] >= 2).length}</strong><span>de ${lista.length} escolas com dado</span></div>`;
   $('kpis').innerHTML = k;
-  $('kpi-nota').textContent = `${nomeMun || 'Tocantins'} · ${etapa} · ${S.ano}. Taxas de município e estado: todas as redes (o filtro de rede vale para as escolas).`;
+  $('kpi-nota').textContent = `${nomeMun || 'Tocantins'} · ${etapa} · ${S.ano} · ${nomeRede()}. Comparação com ${nomeMun ? 'o Tocantins' : 'o Brasil'} na mesma rede.`;
   const col1 = IND[S.g1][2];
   linhas($('g1'), [[TO, 'var(--azul)'], ['Norte', 'var(--norte)'], ['Brasil', 'var(--ref)']].map(([u, c]) => ({nome: u === 'Norte' ? 'Região Norte' : u, cor: c, grossa: u === TO,
-    pts: D.anos.map((a) => [a, refVal(u, a, col1)])})), D.anos, {zoom: IND[S.g1][3]});
+    pts: D.anos.map((a) => [a, refVal(u, a, col1, S.etapa, S.rede)])})), D.anos, {zoom: IND[S.g1][3]});
 
   // --- Regiões ---
   const [, nR, cR, mR] = IND[S.gr];
@@ -375,7 +380,7 @@ function desenhar() {
 
   // --- Municípios ---
   const [, n2, c2, m2] = IND[S.g2];
-  const ms = D.municipios.filter((r) => r[1] === S.ano && r[2] === S.etapa && r[c2] != null).sort((a, b) => m2 ? a[c2] - b[c2] : b[c2] - a[c2]).slice(0, 15);
+  const ms = D.municipios.filter((r) => r[1] === S.ano && r[2] === S.etapa && r[7] === S.rede && r[c2] != null).sort((a, b) => m2 ? a[c2] - b[c2] : b[c2] - a[c2]).slice(0, 15);
   barrasH($('g2'), ms.map((r) => ({n: nomeM(r[0]), v: r[c2], cor: m2 ? 'var(--azul)' : 'var(--verm)', tip: `${nomeM(r[0])} · ${n2}: ${pct(r[c2])}`})),
     {ref: null});
 
@@ -395,7 +400,7 @@ function desenhar() {
 
   // --- TNR ---
   const com = lista.filter(({t}) => t[6] != null);
-  $('kpis-tnr').innerHTML = [[`TNR do Tocantins`, pct(refVal(TO, S.ano, 6)), `Brasil: ${pct(refVal('Brasil', S.ano, 6))}`],
+  $('kpis-tnr').innerHTML = [[`TNR do Tocantins (${nomeRede()})`, pct(refVal(TO, S.ano, 6, S.etapa, S.rede)), `Brasil: ${pct(refVal('Brasil', S.ano, 6, S.etapa, S.rede))}`],
     [`Escolas com TNR ≥ ${D.tnr[0]}%`, com.filter(({t}) => t[6] >= D.tnr[0]).length, 'escolas'],
     [`Escolas com TNR ≥ ${D.tnr[1]}%`, com.filter(({t}) => t[6] >= D.tnr[1]).length, 'escolas'],
     ['Aprovação 100% com TNR ≥ 5%', com.filter(({t}) => t[3] === 100 && t[6] >= D.tnr[0]).length, 'escolas']]
@@ -424,10 +429,12 @@ function desenharBusca() {
   if (!S.sel) return;
   $('ficha').hidden = false;
   const {tipo, i} = S.sel, etapa = D.etapas[S.etapa], ant = S.ano - 1, ehE = tipo === 'e', e = ehE ? D.escolas[i] : null;
-  const val = (a, col, et = S.etapa) => ehE ? escVal(i, a, col, et) : munVal(i, a, col, et);
-  const comp = ehE ? [D.municipios_nomes[e[2]], (a, col) => munVal(e[2], a, col)] : [TO, (a, col) => refVal(TO, a, col)];
+  const rd = ehE ? e[3] : S.rede;  // escola: compara com a mesma rede; município: segue o filtro Rede
+  const val = (a, col, et = S.etapa) => ehE ? escVal(i, a, col, et) : munVal(i, a, col, et, rd);
+  const compMun = (a, col, et = S.etapa) => munVal(ehE ? e[2] : i, a, col, et, rd), compTO = (a, col, et = S.etapa) => refVal(TO, a, col, et, rd);
+  const comp = ehE ? [`${D.municipios_nomes[e[2]]} (${nomeRede(rd)})`, compMun] : [`Tocantins (${nomeRede(rd)})`, compTO];
   $('f-nome').textContent = ehE ? e[1] : D.municipios_nomes[i];
-  $('f-info').textContent = ehE ? `Escola · código INEP ${e[0]} · ${D.municipios_nomes[e[2]]} · rede ${D.redes[e[3]]} · localização ${LOC[e[4]] || e[4]}` : 'Município do Tocantins · todas as redes';
+  $('f-info').textContent = ehE ? `Escola · código INEP ${e[0]} · ${D.municipios_nomes[e[2]]} · rede ${D.redes[e[3]]} · localização ${LOC[e[4]] || e[4]}` : `Município do Tocantins · ${nomeRede()}`;
   let k = '';
   for (const [, nome, col, maior] of IND) {
     if (!ehE && col === 6) continue;
@@ -438,21 +445,21 @@ function desenharBusca() {
   if (ehE) { const t = TX.get(i + '|' + S.ano + '|' + S.etapa);
     k += `<div class="kpi"><small>Classe de risco</small><strong>${t ? `<span class="cl" style="background:${COR_CL[t[8]]};font-size:16px;padding:2px 12px">${D.classes[t[8]]}</span>` : '–'}</strong><span>${t ? 'índice ' + t[7].toFixed(2).replace('.', ',') : 'sem dado nesta etapa/ano'}</span></div>`; }
   $('f-kpis').innerHTML = k;
-  $('f-nota').textContent = `${etapa} · ${S.ano}.` + (ehE ? ' Comparação com o município (todas as redes).' : ' Comparação com o Tocantins.');
-  const temEt = D.etapas.filter((_, j) => D.anos.some((a) => ehE ? TX.has(i + '|' + a + '|' + j) : munVal(i, a, 3, j) != null));
+  $('f-nota').textContent = `${etapa} · ${S.ano}.` + (ehE ? ` Comparação com o município e o Tocantins na mesma rede da escola (${D.redes[e[3]].toLowerCase()}).` : ` Comparação com o Tocantins (${nomeRede()}).`);
+  const temEt = D.etapas.filter((_, j) => D.anos.some((a) => ehE ? TX.has(i + '|' + a + '|' + j) : munVal(i, a, 3, j, rd) != null));
   if (!temEt.includes(etapa)) $('f-nota').textContent += ` Sem dados em ${etapa}. Etapas com dados: ${temEt.join(', ') || 'nenhuma'} (troque no filtro Etapa).`;
   const [, nB, cB, mB] = IND[S.gb];
   $('f-tit').textContent = `${nB} · ${etapa}`;
   const nomeSel = ehE ? e[1] : D.municipios_nomes[i];
   const series = [{nome: nomeSel, cor: 'var(--azul)', grossa: true, pts: D.anos.map((a) => [a, val(a, cB)])}];
-  if (ehE) series.push({nome: D.municipios_nomes[e[2]], cor: 'var(--norte)', pts: D.anos.map((a) => [a, munVal(e[2], a, cB)])});
-  series.push({nome: TO, cor: ehE ? 'var(--ref)' : 'var(--norte)', pts: D.anos.map((a) => [a, refVal(TO, a, cB)])});
-  if (!ehE) series.push({nome: 'Brasil', cor: 'var(--ref)', tracejada: true, pts: D.anos.map((a) => [a, refVal('Brasil', a, cB)])});
+  if (ehE) series.push({nome: D.municipios_nomes[e[2]], cor: 'var(--norte)', pts: D.anos.map((a) => [a, compMun(a, cB)])});
+  series.push({nome: TO, cor: ehE ? 'var(--ref)' : 'var(--norte)', pts: D.anos.map((a) => [a, compTO(a, cB)])});
+  if (!ehE) series.push({nome: 'Brasil', cor: 'var(--ref)', tracejada: true, pts: D.anos.map((a) => [a, refVal('Brasil', a, cB, S.etapa, rd)])});
   linhas($('g-busca'), series, D.anos, {zoom: mB});
   $('f-leg').innerHTML = series.map((s) => `<span><i style="background:${s.cor}"></i>${s.grossa ? '<b>' + esc(s.nome) + '</b>' : esc(s.nome)}</span>`).join('');
   $('f-tit2').textContent = `${nB} · ${S.ano}`;
   barrasH($('g-busca-et'), D.etapas.map((et, j) => ({n: et, v: val(S.ano, cB, j), cor: mB ? 'var(--azul)' : 'var(--verm)',
-    tip: `${et} · ${nB}: ${pct(val(S.ano, cB, j))} · ${comp[0]}: ${pct(ehE ? munVal(e[2], S.ano, cB, j) : refVal(TO, S.ano, cB, j))}`})).filter((x) => x.v != null), {ml: 160, lh: 36});
+    tip: `${et} · ${nB}: ${pct(val(S.ano, cB, j))} · ${comp[0]}: ${pct(comp[1](S.ano, cB, j))}`})).filter((x) => x.v != null), {ml: 160, lh: 36});
 }
 
 // ---------- download e dica ----------

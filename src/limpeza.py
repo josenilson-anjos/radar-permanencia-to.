@@ -6,8 +6,8 @@ Uso:
 
 Saídas (formato longo, uma linha por unidade x ano x etapa):
     data/processed/escolas.parquet     aprovacao, reprovacao, abandono, tnr por escola
-    data/processed/municipios.parquet  aprovacao, reprovacao, abandono por município
-    data/processed/referencia.parquet  Brasil, 5 regiões e 27 UFs (rendimento e TNR)
+    data/processed/municipios.parquet  aprovacao, reprovacao, abandono por município e rede
+    data/processed/referencia.parquet  Brasil, 5 regiões e 27 UFs por rede (rendimento e TNR)
 """
 import argparse
 from pathlib import Path
@@ -83,7 +83,7 @@ def tratar(pasta_raw, pasta_saida, uf="TO"):
     escolas[["ano", "cod_municipio", "cod_escola"]] = escolas[["ano", "cod_municipio", "cod_escola"]].astype(int)
     escolas.to_parquet(saida / "escolas.parquet", index=False)
 
-    # Municípios: total das redes e localizações
+    # Municípios: total das localizações, por rede (Total, Federal, Estadual, Municipal, Privada, Pública)
     ch_mun = ["NU_ANO_CENSO", "CO_MUNICIPIO", "NO_MUNICIPIO", "NO_CATEGORIA", "NO_DEPENDENCIA"]
     municipios = []
     for ano, arq in arqs["tx_rend_municipios"].items():
@@ -91,11 +91,11 @@ def tratar(pasta_raw, pasta_saida, uf="TO"):
         municipios.append(para_formato_longo(ler_planilha_inep(arq, uf), ch_mun))
     if municipios:
         m = pd.concat(municipios, ignore_index=True)
-        m = m[(m["localizacao"] == "Total") & (m["rede"] == "Total")].drop(columns=["localizacao", "rede"])
+        m = m[m["localizacao"] == "Total"].drop(columns=["localizacao"])
         m[["ano", "cod_municipio"]] = m[["ano", "cod_municipio"]].astype(int)
         m.to_parquet(saida / "municipios.parquet", index=False)
 
-    # Referência: Brasil, regiões e UFs (total das redes e localizações), rendimento + TNR
+    # Referência: Brasil, regiões e UFs (total das localizações, por rede), rendimento + TNR
     ch_ref = ["NU_ANO_CENSO", "UNIDGEO", "NO_CATEGORIA", "NO_DEPENDENCIA"]
     referencia = []
     for ano, arq in arqs["tx_rend_brasil_regioes_ufs"].items():
@@ -104,11 +104,11 @@ def tratar(pasta_raw, pasta_saida, uf="TO"):
         if ano in arqs["tnr_brasil_regioes_ufs"]:
             tnr = ler_planilha_inep(arqs["tnr_brasil_regioes_ufs"][ano])
             df = df.merge(tnr[ch_ref + [c for c in tnr.columns if c.startswith("4_CAT_")]], on=ch_ref, how="left")
-        df = df[(df["NO_CATEGORIA"] == "Total") & (df["NO_DEPENDENCIA"] == "Total")]
+        df = df[df["NO_CATEGORIA"] == "Total"]
         df["UNIDGEO"] = df["UNIDGEO"].str.strip()
         referencia.append(para_formato_longo(df, ch_ref))
     if referencia:
-        r = pd.concat(referencia, ignore_index=True).drop(columns=["localizacao", "rede"])
+        r = pd.concat(referencia, ignore_index=True).drop(columns=["localizacao"])
         r["ano"] = r["ano"].astype(int)
         r["nivel"] = r["unidade"].map(lambda u: "Brasil" if u == "Brasil" else "Região" if u in REGIOES else "UF")
         r["regiao"] = r["unidade"].map(lambda u: u if u in REGIOES else REGIAO_DA_UF.get(u))

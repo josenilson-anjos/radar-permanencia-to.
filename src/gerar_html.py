@@ -41,12 +41,17 @@ def montar_dados():
     taxas = [[idx[r.cod_escola], int(r.ano), etapas.index(r.etapa), r1(r.aprovacao), r1(r.reprovacao),
               r1(r.abandono), r1(r.tnr), round(float(r.risco), 2), CLASSES.index(r.classe)]
              for r in esc.itertuples()]
+    # Rede: -1 = total das redes; demais = índice em lista_rede (as mesmas redes do filtro das escolas)
+    cod_rede = {"Total": -1, **{r: i for i, r in enumerate(lista_rede)}}
+    mun = mun[mun["rede"].isin(cod_rede)]
+    ref = ref[ref["rede"].isin(cod_rede)]
+    # [município, ano, etapa, aprovação, reprovação, abandono, tnr (não publicada), rede]
     municipios = [[lista_mun.index(r.municipio) if r.municipio in lista_mun else r.municipio, int(r.ano),
-                   etapas.index(r.etapa), r1(r.aprovacao), r1(r.reprovacao), r1(r.abandono)]
+                   etapas.index(r.etapa), r1(r.aprovacao), r1(r.reprovacao), r1(r.abandono), None, cod_rede[r.rede]]
                   for r in mun.itertuples()]
-    # [unidade, ano, etapa, aprovação, reprovação, abandono, tnr]
+    # [unidade, ano, etapa, aprovação, reprovação, abandono, tnr, rede]
     referencia = [[r.unidade, int(r.ano), etapas.index(r.etapa), r1(r.aprovacao), r1(r.reprovacao), r1(r.abandono),
-                   r1(getattr(r, "tnr", None))] for r in ref.itertuples()]
+                   r1(getattr(r, "tnr", None)), cod_rede[r.rede]] for r in ref.itertuples()]
     ufs = ref[ref["nivel"] == "UF"].drop_duplicates("unidade")
     regioes = {reg: sorted(g["unidade"]) for reg, g in ufs.groupby("regiao")}
     return {
