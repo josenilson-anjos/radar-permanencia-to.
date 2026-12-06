@@ -10,13 +10,14 @@ Saídas (formato longo, uma linha por unidade x ano x etapa):
     data/processed/referencia.parquet  Brasil, 5 regiões e 27 UFs por rede (rendimento, TNR e TDI)
 
 TDI = taxa de distorção idade-série do INEP (colunas FUN_AI_CAT_0, FUN_AF_CAT_0 e MED_CAT_0).
+    data/processed/matriculas.parquet  matrículas por escola e etapa (microdados do Censo: QT_MAT_FUND_AI, QT_MAT_FUND_AF, QT_MAT_MED)
 """
 import argparse
 from pathlib import Path
 
 import pandas as pd
 
-from coleta import localizar_arquivos
+from coleta import localizar_arquivos, localizar_microdados
 
 # Códigos usados pelo INEP nas colunas: 1_CAT_FUN_AI = aprovação nos anos iniciais, etc.
 INDICADOR = {"1": "aprovacao", "2": "reprovacao", "3": "abandono", "4": "tnr"}
@@ -89,6 +90,41 @@ def ler_tdi(arquivos, chaves, uf=None):
     return t
 
 
+MAT_ETAPA = {"QT_MAT_FUND_AI": "EF Anos Iniciais", "QT_MAT_FUND_AF": "EF Anos Finais", "QT_MAT_MED": "Ensino Médio"}
+REDE_TP = {"1": "Federal", "2": "Estadual", "3": "Municipal", "4": "Privada"}
+COD_UF = {"TO": "17"}
+
+
+def ler_matriculas(pasta_raw, uf="TO"):
+    """Matrículas por escola e etapa, exatamente como nos microdados do Censo Escolar (sem estimativa)."""
+    arqs = localizar_microdados(pasta_raw)
+    ler = lambda arq, cols: pd.read_csv(arq, sep=";", encoding="latin1", dtype=str, usecols=lambda c: c in cols)
+    partes = []
+    for ano, arq in arqs["microdados"].items():  # até 2024: escola e matrículas no mesmo arquivo
+        print(f"Lendo matrículas {ano}...")
+        df = ler(arq, {"NU_ANO_CENSO", "SG_UF", "CO_MUNICIPIO", "CO_ENTIDADE", "TP_DEPENDENCIA", *MAT_ETAPA})
+        partes.append(df[df["SG_UF"] == uf].drop(columns="SG_UF"))
+    for ano, arq in arqs["tabela_matricula"].items():  # 2025 em diante: tabela de escola + tabela de matrícula
+        if ano in arqs["microdados"] or ano not in arqs["tabela_escola"]:
+            continue
+        print(f"Lendo matrículas {ano}...")
+        esc = ler(arqs["tabela_escola"][ano], {"SG_UF", "CO_MUNICIPIO", "CO_ENTIDADE", "TP_DEPENDENCIA"})
+        mat = ler(arq, {"NU_ANO_CENSO", "CO_ENTIDADE", *MAT_ETAPA})
+        partes.append(mat.merge(esc[esc["SG_UF"] == uf].drop(columns="SG_UF"), on="CO_ENTIDADE", how="inner"))
+    if not partes:
+        return None
+    df = pd.concat(partes, ignore_index=True)
+    longo = df.melt(id_vars=["NU_ANO_CENSO", "CO_MUNICIPIO", "CO_ENTIDADE", "TP_DEPENDENCIA"],
+                    value_vars=list(MAT_ETAPA), var_name="coluna", value_name="matriculas")
+    longo["etapa"] = longo["coluna"].map(MAT_ETAPA)
+    longo["matriculas"] = pd.to_numeric(longo["matriculas"], errors="coerce")
+    longo = longo[longo["matriculas"] > 0]
+    longo["rede"] = longo["TP_DEPENDENCIA"].map(REDE_TP)
+    longo = longo.rename(columns={"NU_ANO_CENSO": "ano", "CO_MUNICIPIO": "cod_municipio", "CO_ENTIDADE": "cod_escola"})
+    longo[["ano", "cod_municipio", "cod_escola", "matriculas"]] = longo[["ano", "cod_municipio", "cod_escola", "matriculas"]].astype(int)
+    return longo[["ano", "cod_municipio", "cod_escola", "rede", "etapa", "matriculas"]]
+
+
 def tratar(pasta_raw, pasta_saida, uf="TO"):
     arqs = localizar_arquivos(pasta_raw)
     if not arqs["tx_rend_escolas"]:
@@ -153,6 +189,10 @@ def tratar(pasta_raw, pasta_saida, uf="TO"):
         r["nivel"] = r["unidade"].map(lambda u: "Brasil" if u == "Brasil" else "Região" if u in REGIOES else "UF")
         r["regiao"] = r["unidade"].map(lambda u: u if u in REGIOES else REGIAO_DA_UF.get(u))
         r.to_parquet(saida / "referencia.parquet", index=False)
+
+    mat = ler_matriculas(pasta_raw, uf)
+    if mat is not None:
+        mat.to_parquet(saida / "matriculas.parquet", index=False)
 
     print(f"Pronto: {escolas['cod_escola'].nunique()} escolas, anos {sorted(escolas['ano'].unique())}")
 
