@@ -1,10 +1,12 @@
-# 📡 Radar da Permanência — Tocantins
+# Indicadores Educacionais — Tocantins
 
-Painel aberto de alerta para o abandono escolar no Tocantins, feito com dados públicos do INEP.
+Painel aberto com os indicadores de rendimento escolar do Tocantins (aprovação, reprovação, abandono e Taxa de Não Resposta), feito com dados públicos do INEP. Permite comparar o estado com regiões e demais UFs e buscar qualquer escola ou município.
+
+**Painel online:** https://radar-permanencia-tocantins.netlify.app
 
 ## O problema
 
-O abandono escolar raramente acontece de surpresa: reprovações e abandono anteriores já aparecem nos dados do Censo Escolar. O Radar reúne esses sinais por escola e município e aponta onde agir primeiro.
+O abandono escolar raramente acontece de surpresa: reprovações e abandono anteriores já aparecem nos dados do Censo Escolar. O painel reúne esses sinais por escola e município e aponta onde agir primeiro.
 
 ## Dados
 
@@ -73,4 +75,4 @@ data/processed/      dados tratados
 
 Contribuições são bem-vindas: abra uma issue.
 
-Autor: Josenilson Vieira dos Anjos · Estudante de Ciências de Dados, 3º período (Tecnólogo) · Licença MIT
+Autor: Josenilson dos Anjos · Licença MIT

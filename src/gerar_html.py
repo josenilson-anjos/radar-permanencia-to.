@@ -1,4 +1,4 @@
-"""Gera o painel Radar da Permanência em um único arquivo HTML (sem servidor, funciona offline).
+"""Gera o painel Indicadores Educacionais – Tocantins em um único arquivo HTML (sem servidor, funciona offline).
 
 Uso:
     python src/gerar_html.py            # lê data/processed e grava docs/index.html

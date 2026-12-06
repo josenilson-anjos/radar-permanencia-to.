@@ -1,4 +1,4 @@
-"""Radar da Permanência — painel Streamlit.
+"""Indicadores Educacionais — Tocantins (painel Streamlit).
 
 Rodar:  streamlit run app/painel.py
 Antes:  python src/limpeza.py   (gera data/processed/*.parquet)
@@ -24,7 +24,7 @@ CORES_UNIDADE = {"Tocantins": "#1f77b4", "Norte": "#7fb3d5", "Brasil": "#9aa5b1"
 URL_MALHA = ("https://servicodados.ibge.gov.br/api/v3/malhas/estados/17"
              "?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=municipio")
 
-st.set_page_config(page_title="Radar da Permanência — TO", page_icon="📡", layout="wide")
+st.set_page_config(page_title="Indicadores Educacionais — TO", page_icon="📡", layout="wide")
 
 
 @st.cache_data
@@ -63,7 +63,7 @@ mun = st.sidebar.selectbox("Município", lista_mun)
 redes = ["Todas"] + sorted(escolas["rede"].unique())
 rede = st.sidebar.selectbox("Rede", redes)
 st.sidebar.caption("Fonte: INEP — Taxas de Rendimento e Taxa de Não Resposta. Dados públicos e agregados por escola.")
-st.sidebar.caption("Josenilson dos Anjos · Estudante de Ciência de Dados")
+st.sidebar.caption("Josenilson dos Anjos")
 
 esc = escolas[(escolas["ano"] == ano) & (escolas["etapa"] == etapa)]
 if mun != "Todos":
@@ -71,7 +71,7 @@ if mun != "Todos":
 if rede != "Todas":
     esc = esc[esc["rede"] == rede]
 
-st.title("📡 Radar da Permanência — Tocantins")
+st.title("📡 Indicadores Educacionais — Tocantins")
 st.caption(f"Ano {ano} · {etapa} · {mun if mun != 'Todos' else 'todos os municípios'} · rede {rede.lower()}")
 
 aba_geral, aba_reg, aba_mun, aba_esc, aba_lista, aba_tnr, aba_sobre = st.tabs(
