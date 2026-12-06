@@ -2,7 +2,7 @@
 
 Painel aberto com os indicadores de rendimento escolar do Tocantins (aprovação, reprovação, abandono e Taxa de Não Resposta), feito com dados públicos do INEP. Permite comparar o estado com regiões e demais UFs e buscar qualquer escola ou município.
 
-**Painel online:** https://radar-permanencia-tocantins.netlify.app
+**Painel online:** https://indicadores-educacionais-to.netlify.app
 
 ## O problema
 
