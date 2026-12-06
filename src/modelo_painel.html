@@ -72,7 +72,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
   <p>Taxas de Rendimento, Distorção Idade-Série e Taxa de Não Resposta (INEP/Censo Escolar) · <span id="gerado"></span></p>
   <p class="autor">Josenilson dos Anjos</p>
 </header>
-<p class="intro">Este painel reúne os indicadores de rendimento escolar do Tocantins (<b>aprovação</b>, <b>reprovação</b> e <b>abandono</b>), a <b>distorção idade-série (TDI)</b>, a <b>Taxa de Não Resposta (TNR)</b> e as <b>matrículas</b>, publicados pelo INEP com base no Censo Escolar de 2021 a 2025. Os resultados podem ser vistos para o estado, comparados com as regiões e os demais estados e detalhados por município e por escola, nas etapas Anos Iniciais e Anos Finais do Ensino Fundamental e Ensino Médio. Na aba <b>Buscar</b>, é possível consultar uma escola ou um município específico. Todos os dados são públicos e agregados.</p>
+<p class="intro">Este painel reúne os indicadores de rendimento escolar do Tocantins (<b>aprovação</b>, <b>reprovação</b> e <b>abandono</b>), a <b>distorção idade-série (TDI)</b> e a <b>Taxa de Não Resposta (TNR)</b>, publicados pelo INEP com base no Censo Escolar de 2021 a 2025. Os resultados podem ser vistos para o estado, comparados com as regiões e os demais estados e detalhados por município e por escola, nas etapas Anos Iniciais e Anos Finais do Ensino Fundamental e Ensino Médio. Na aba <b>Buscar</b>, é possível consultar uma escola ou um município específico. Todos os dados são públicos e agregados.</p>
 
 <div class="topo">
   <nav class="abas" role="tablist">
@@ -173,16 +173,14 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
   <p class="ftit"><b>Gráfico 13</b> – Abandono × distorção idade-série por escola</p>
   <div class="painel" id="g-tdi"></div>
   <div class="leg" id="leg-classes"></div>
-  <p class="ftit"><b>Gráfico 14</b> – Matrículas por classe de risco – <span id="t-mat"></span></p>
-  <div class="painel" id="g-mat"></div>
-  <p class="fonte">Cada ponto é uma escola (cor = classe de risco). Em escolas pequenas, um aluno pode valer 10 p.p. ou mais. TDI: INEP, Distorção Idade-Série por escola. Matrículas: microdados do Censo Escolar (INEP).</p>
+  <p class="fonte">Cada ponto é uma escola (cor = classe de risco). Em escolas pequenas, um aluno pode valer 10 p.p. ou mais. TDI: INEP, Distorção Idade-Série por escola.</p>
 </section>
 
 <!-- LISTA -->
 <section class="aba" id="a-lista" hidden>
   <h2>Lista prioritária</h2>
   <p class="nota" id="lista-resumo"></p>
-  <div class="tw"><table><thead><tr><th class="l">Classe</th><th class="l">Escola (código INEP)</th><th class="l">Município</th><th class="l">Rede</th><th>Matrículas</th><th>Aprov. %</th><th>Reprov. %</th><th>Aband. %</th><th>TDI %</th><th>TNR %</th><th>Risco</th></tr></thead><tbody id="lista"></tbody></table></div>
+  <div class="tw"><table><thead><tr><th class="l">Classe</th><th class="l">Escola (código INEP)</th><th class="l">Município</th><th class="l">Rede</th><th>Aprov. %</th><th>Reprov. %</th><th>Aband. %</th><th>TDI %</th><th>TNR %</th><th>Risco</th></tr></thead><tbody id="lista"></tbody></table></div>
   <p><button class="btn" id="baixar">Baixar lista (CSV)</button></p>
 </section>
 
@@ -199,7 +197,7 @@ footer{margin-top:30px;padding-top:10px;border-top:2px solid var(--azul);font-si
 <section class="aba" id="a-met" hidden>
   <h2>Nota metodológica</h2>
   <p class="nota"><b>Índice de Risco</b> = 0,5 × abandono + 0,3 × reprovação (taxas do INEP). <b>Classes:</b> Baixo (0), Moderado (até 1,5), Alto (1,5 a 3) e Crítico (acima de 3; ex.: abandono de 6% ou reprovação de 10%). A <b>distorção idade-série (TDI)</b> é a publicada pelo INEP (percentual de alunos com 2 anos ou mais de atraso escolar) e também não entra no índice. A <b>TNR</b> não entra no índice: indica atenção a partir de 5% e dado pouco confiável a partir de 10%.</p>
-  <p class="nota">Taxas de Brasil, regiões, estados e municípios são as publicadas pelo INEP (total das localizações). O filtro <b>Rede</b> vale para Tocantins, municípios, escolas e busca; nas abas Regiões e Estados as taxas são de todas as redes. No ranking dos estados, 1º lugar é a melhor situação; empates recebem a mesma posição. 2021 e 2022 foram anos de pandemia; para tendência, prefira 2023 em diante. <b>Matrículas</b>: quantidade de matrículas da escola na etapa (QT_MAT_FUND_AI, QT_MAT_FUND_AF e QT_MAT_MED) nos microdados do Censo Escolar; totais de município e estado são a soma exata das escolas. As matrículas são mostradas ao lado das taxas, sem multiplicação por taxas nem estimativas. Somente dados públicos e agregados; nenhum dado nominal de aluno.</p>
+  <p class="nota">Taxas de Brasil, regiões, estados e municípios são as publicadas pelo INEP (total das localizações). O filtro <b>Rede</b> vale para Tocantins, municípios, escolas e busca; nas abas Regiões e Estados as taxas são de todas as redes. No ranking dos estados, 1º lugar é a melhor situação; empates recebem a mesma posição. 2021 e 2022 foram anos de pandemia; para tendência, prefira 2023 em diante. Somente dados públicos e agregados; nenhum dado nominal de aluno.</p>
 </section>
 
 <footer>Indicadores Educacionais – Tocantins · Josenilson dos Anjos · Fonte: INEP/Censo Escolar (dados públicos)</footer>
@@ -216,11 +214,6 @@ const TO = 'Tocantins';
 const f1 = (v) => v == null ? '–' : v.toFixed(1).replace('.', ',');
 const pct = (v) => v == null ? '–' : f1(v) + '%';
 const pp = (v) => v == null ? '' : (v > 0 ? '+' : v < 0 ? '−' : '') + f1(Math.abs(v)) + ' p.p.';
-const nf = (v) => v == null ? '–' : v.toLocaleString('pt-BR');
-const dn = (v) => v == null ? '' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('pt-BR');
-// matrículas (microdados do Censo, soma exata das escolas): un = 'TO' ou índice do município
-const matV = (un, ano, et = S.etapa, rede = S.rede) => { const v = (D.matriculas || {})[`${un}|${ano}|${et}|${rede}`]; return v == null ? null : v; };
-const somaMat = (itens) => itens.reduce((s, {t}) => s + (t[10] || 0), 0);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const $ = (id) => document.getElementById(id);
 const S = {ano: D.anos[D.anos.length - 1], etapa: 2, mun: -1, rede: -1, g1: 0, gr: 0, gu: 0, g2: 0, gb: 0, aba: 'a-to', sel: null};
@@ -343,10 +336,7 @@ function desenhar() {
     const cls = d == null || d === 0 ? '' : (maior ? d > 0 : d < 0) ? 'bom' : 'ruim';
     k += `<div class="kpi"><small>${nome}</small><strong>${pct(v)}</strong><span class="${cls}">${d == null ? '' : pp(d) + ' vs ' + ant}</span><br><span>${nomeMun ? 'Tocantins' : 'Brasil'}: ${pct(comp)}</span></div>`;
   }
-  const unM = nomeMun ? S.mun : 'TO', mA = matV(unM, S.ano), mP = matV(unM, ant);
-  k += `<div class="kpi"><small>Matrículas</small><strong>${nf(mA)}</strong><span>${mA != null && mP != null ? dn(mA - mP) + ' vs ' + ant : ''}</span><br><span>Censo Escolar (microdados)</span></div>`;
-  const crit = lista.filter(({t}) => t[8] >= 2);
-  k += `<div class="kpi"><small>Escolas Crítico ou Alto</small><strong>${crit.length}</strong><span>de ${lista.length} escolas com dado</span><br><span>${nf(somaMat(crit))} matrículas nessas escolas</span></div>`;
+  k += `<div class="kpi"><small>Escolas Crítico ou Alto</small><strong>${lista.filter(({t}) => t[8] >= 2).length}</strong><span>de ${lista.length} escolas com dado</span></div>`;
   $('kpis').innerHTML = k;
   $('kpi-nota').textContent = `${nomeMun || 'Tocantins'} · ${etapa} · ${S.ano} · ${nomeRede()}. Comparação com ${nomeMun ? 'o Tocantins' : 'o Brasil'} na mesma rede.`;
   const col1 = IND[S.g1][2];
@@ -393,27 +383,22 @@ function desenhar() {
   // --- Municípios ---
   const [, n2, c2, m2] = IND[S.g2];
   const ms = D.municipios.filter((r) => r[1] === S.ano && r[2] === S.etapa && r[7] === S.rede && r[c2] != null).sort((a, b) => m2 ? a[c2] - b[c2] : b[c2] - a[c2]).slice(0, 15);
-  barrasH($('g2'), ms.map((r) => ({n: nomeM(r[0]), v: r[c2], cor: m2 ? 'var(--azul)' : 'var(--verm)', tip: `${nomeM(r[0])} · ${n2}: ${pct(r[c2])} · ${nf(matV(r[0], S.ano))} matrículas`})),
+  barrasH($('g2'), ms.map((r) => ({n: nomeM(r[0]), v: r[c2], cor: m2 ? 'var(--azul)' : 'var(--verm)', tip: `${nomeM(r[0])} · ${n2}: ${pct(r[c2])}`})),
     {ref: null});
 
   // --- Escolas ---
   barrasH($('g3'), D.classes.map((c, i) => ({n: c, v: lista.filter(({t}) => t[8] === i).length, cor: COR_CL[i]})).reverse(), {W: 500, ml: 80, lh: 60, fmt: (v) => String(v)});
-  const totMat = somaMat(lista);
-  $('t-mat').textContent = `${etapa} · ${S.ano} · ${nf(totMat)} matrículas nas escolas com taxa`;
-  barrasH($('g-mat'), D.classes.map((c, i) => { const v = somaMat(lista.filter(({t}) => t[8] === i));
-    return {n: c, v, cor: COR_CL[i], tip: `${c}: ${nf(v)} matrículas (${totMat ? f1(v / totMat * 100) : '–'}% do total)`}; }).reverse(),
-    {ml: 80, lh: 40, fmt: (v) => nf(v)});
   dispersao($('g4'), lista.filter(({t}) => t[4] != null && t[5] != null).map(({t, e}) => ({x: t[4], y: t[5], c: t[8],
-    tip: `${e[1]} (${D.municipios_nomes[e[2]]}) · ${nf(t[10])} matrículas · reprovação ${pct(t[4])} · abandono ${pct(t[5])} · ${D.classes[t[8]]}`})));
+    tip: `${e[1]} (${D.municipios_nomes[e[2]]}) · reprovação ${pct(t[4])} · abandono ${pct(t[5])} · ${D.classes[t[8]]}`})));
   dispersao($('g-tdi'), lista.filter(({t}) => t[9] != null && t[5] != null).map(({t, e}) => ({x: t[9], y: t[5], c: t[8],
-    tip: `${e[1]} (${D.municipios_nomes[e[2]]}) · ${nf(t[10])} matrículas · distorção idade-série ${pct(t[9])} · abandono ${pct(t[5])} · ${D.classes[t[8]]}`})), 'Distorção idade-série (%)', 'Abandono (%)', 1000);
+    tip: `${e[1]} (${D.municipios_nomes[e[2]]}) · distorção idade-série ${pct(t[9])} · abandono ${pct(t[5])} · ${D.classes[t[8]]}`})), 'Distorção idade-série (%)', 'Abandono (%)', 1000);
 
   // --- Lista ---
   const pl = lista.filter(({t}) => t[8] >= 2).sort((a, b) => b.t[7] - a.t[7] || b.t[5] - a.t[5]);
-  $('lista-resumo').textContent = `${pl.length} escolas nas classes Crítico e Alto (${etapa}, ${S.ano}), com ${nf(somaMat(pl))} matrículas na etapa, da maior para a menor pontuação.`;
+  $('lista-resumo').textContent = `${pl.length} escolas nas classes Crítico e Alto (${etapa}, ${S.ano}), da maior para a menor pontuação.`;
   $('lista').innerHTML = pl.map(({t, e}) => `<tr><td class="l"><span class="cl" style="background:${COR_CL[t[8]]}">${D.classes[t[8]]}</span></td>
     <td class="l">${esc(e[1])} (${e[0]})</td><td class="l">${esc(D.municipios_nomes[e[2]])}</td><td class="l">${esc(D.redes[e[3]])}</td>
-    <td>${nf(t[10])}</td><td>${f1(t[3])}</td><td>${f1(t[4])}</td><td>${f1(t[5])}</td><td>${f1(t[9])}</td><td class="${t[6] >= D.tnr[1] ? 'ruim' : ''}">${f1(t[6])}</td><td>${t[7].toFixed(2).replace('.', ',')}</td></tr>`).join('');
+    <td>${f1(t[3])}</td><td>${f1(t[4])}</td><td>${f1(t[5])}</td><td>${f1(t[9])}</td><td class="${t[6] >= D.tnr[1] ? 'ruim' : ''}">${f1(t[6])}</td><td>${t[7].toFixed(2).replace('.', ',')}</td></tr>`).join('');
   window._lista = pl;
   desenharBusca();
 
@@ -461,8 +446,6 @@ function desenharBusca() {
     const cls = d == null || d === 0 ? '' : (maior ? d > 0 : d < 0) ? 'bom' : 'ruim';
     k += `<div class="kpi"><small>${nome}</small><strong>${pct(v)}</strong><span class="${cls}">${d == null ? '' : pp(d) + ' vs ' + ant}</span><br><span>${esc(comp[0])}: ${pct(c)}</span></div>`;
   }
-  { const mA = ehE ? escVal(i, S.ano, 10) : matV(i, S.ano, S.etapa, rd), mP = ehE ? escVal(i, ant, 10) : matV(i, ant, S.etapa, rd);
-    k += `<div class="kpi"><small>Matrículas</small><strong>${nf(mA)}</strong><span>${mA != null && mP != null ? dn(mA - mP) + ' vs ' + ant : ''}</span><br><span>${ehE ? 'na etapa' : nomeRede(rd)}</span></div>`; }
   if (ehE) { const t = TX.get(i + '|' + S.ano + '|' + S.etapa);
     k += `<div class="kpi"><small>Classe de risco</small><strong>${t ? `<span class="cl" style="background:${COR_CL[t[8]]};font-size:16px;padding:2px 12px">${D.classes[t[8]]}</span>` : '–'}</strong><span>${t ? 'índice ' + t[7].toFixed(2).replace('.', ',') : 'sem dado nesta etapa/ano'}</span></div>`; }
   $('f-kpis').innerHTML = k;
@@ -485,8 +468,8 @@ function desenharBusca() {
 
 // ---------- download e dica ----------
 $('baixar').addEventListener('click', () => {
-  const cab = ['classe', 'codigo_inep', 'escola', 'municipio', 'rede', 'etapa', 'ano', 'matriculas', 'aprovacao', 'reprovacao', 'abandono', 'tdi', 'tnr', 'risco'];
-  const lin = window._lista.map(({t, e}) => [D.classes[t[8]], e[0], e[1], D.municipios_nomes[e[2]], D.redes[e[3]], D.etapas[S.etapa], S.ano, t[10] ?? '', f1(t[3]), f1(t[4]), f1(t[5]), f1(t[9]), f1(t[6]), f1(t[7])]);
+  const cab = ['classe', 'codigo_inep', 'escola', 'municipio', 'rede', 'etapa', 'ano', 'aprovacao', 'reprovacao', 'abandono', 'tdi', 'tnr', 'risco'];
+  const lin = window._lista.map(({t, e}) => [D.classes[t[8]], e[0], e[1], D.municipios_nomes[e[2]], D.redes[e[3]], D.etapas[S.etapa], S.ano, f1(t[3]), f1(t[4]), f1(t[5]), f1(t[9]), f1(t[6]), f1(t[7])]);
   const csv = '﻿' + [cab].concat(lin).map((l) => l.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
   a.download = `escolas_prioritarias_${S.ano}.csv`; a.click();

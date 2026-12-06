@@ -10,10 +10,6 @@ e coloque em data/raw (pode manter as subpastas originais):
     TDI_ESCOLAS_AAAA.xlsx                  Distorção idade-série por escola
     TDI_MUNICIPIOS_AAAA.xlsx               Distorção idade-série por município
     TDI_BRASIL_REGIOES_UFS_AAAA.xlsx       Distorção idade-série Brasil/regiões/UFs
-
-Matrículas (microdados do Censo Escolar, gov.br/inep > Microdados):
-    microdados_ed_basica_AAAA.csv          até 2024: uma linha por escola, com QT_MAT_*
-    Tabela_Escola_AAAA.csv + Tabela_Matricula_AAAA.csv   a partir de 2025 (formato novo do INEP)
 """
 import re
 from pathlib import Path
@@ -31,21 +27,6 @@ def localizar_arquivos(pasta_raw):
             if m:
                 achados[prefixo][int(m.group(1))] = arq
     return {p: dict(sorted(a.items())) for p, a in achados.items()}
-
-
-MICRODADOS = {"microdados": r"microdados_ed_basica_(\d{4})\.csv", "tabela_escola": r"Tabela_Escola_(\d{4})\.csv",
-              "tabela_matricula": r"Tabela_Matricula_(\d{4})\.csv"}
-
-
-def localizar_microdados(pasta_raw):
-    """Retorna {tipo: {ano: caminho}} com os CSV de microdados do Censo Escolar (busca em subpastas)."""
-    achados = {t: {} for t in MICRODADOS}
-    for arq in Path(pasta_raw).rglob("*"):
-        for tipo, padrao in MICRODADOS.items():
-            m = re.fullmatch(padrao, arq.name, flags=re.IGNORECASE)
-            if m:
-                achados[tipo][int(m.group(1))] = arq
-    return {t: dict(sorted(a.items())) for t, a in achados.items()}
 
 
 if __name__ == "__main__":

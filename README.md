@@ -22,7 +22,6 @@ Fonte: [INEP — Indicadores Educacionais](https://www.gov.br/inep/pt-br/acesso-
 | `TDI_ESCOLAS_AAAA.xlsx` | Distorção idade-série por escola |
 | `TDI_MUNICIPIOS_AAAA.xlsx` | Distorção idade-série por município e rede |
 | `TDI_BRASIL_REGIOES_UFS_AAAA.xlsx` | Distorção idade-série de Brasil, regiões e UFs |
-| `microdados_ed_basica_AAAA.csv` (até 2024) / `Tabela_Escola_AAAA.csv` + `Tabela_Matricula_AAAA.csv` (2025) | matrículas por escola e etapa (microdados do Censo Escolar) |
 
 Etapas: EF Anos Iniciais, EF Anos Finais e Ensino Médio. Somente dados públicos e agregados; nenhum dado nominal de aluno (LGPD).
 
